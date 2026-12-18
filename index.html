@@ -12,2159 +12,769 @@
     <title>Chocolate</title>
 </head>
 
-<body>
+    <body>
+
     <xmp>
-    Full Stack Development-I
-_____________________________________________________________________________
-SLIP 1
-Q.1) Create an HTML form for Login and write a JavaScript to
-validate email ID and Password using Regular Expression.
-<!DOCTYPE html>
-<html>
-<head>
-<title>Login Form</title>
-<script>
-function validateForm() {
-let email = document.getElementById("email").value;
-let password = document.getElementById("password").value;
-let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-let passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
-if (!emailPattern.test(email)) {
-alert("Invalid Email ID");
-return false;
-}
-if (!passwordPattern.test(password)) {
-alert("Password must be at least 8 characters long and include:
-\n- 1 uppercase\n- 1 lowercase\n- 1 number\n- 1 special character");
-return false;
-}
-alert("Login Successful!");
-return true;
-}
-</script>
-</head>
-<body>
-<h2>Login Form</h2>
-<form onsubmit="return validateForm()">
-<label>Email:</label><br>
-<input type="text" id="email" required><br><br>
-<label>Password:</label><br>
-<input type="password" id="password" required><br><br>
-<input type="submit" value="Login">
-</form>
-</body>
-</html>
-Q.2) Create an HTML form that contain the Student Registration details and write a
-JavaScript to validate Student first and last name as it should not contain other
-than alphabets and age should be between 18 to 50.
-<!DOCTYPE html>
-<html>
-<head>
-<title>Student Registration Form</title>
-<script>
-function validateForm() {
-let fname = document.getElementById("fname").value;
-let lname = document.getElementById("lname").value;
-let age = document.getElementById("age").value;
-let namePattern = /^[A-Za-z]+$/;
-if (!namePattern.test(fname)) {
-alert("First Name should contain only alphabets.");
-return false;
-}
-if (!namePattern.test(lname)) {
-alert("Last Name should contain only alphabets.");
-return false;
-}
-if (age < 18 || age > 50) {
-alert("Age must be between 18 and 50.");
-return false;
-}
-alert("Registration Successful!");
-return true;
-}
-</script>
-</head>
-<body>
-<h2>Student Registration Form</h2>
-<form onsubmit="return validateForm()">
-<label>First Name:</label><br>
-<input type="text" id="fname" required><br><br>
-<label>Last Name:</label><br>
-<input type="text" id="lname" required><br><br>
-<label>Age:</label><br>
-<input type="number" id="age" required><br><br>
-<input type="submit" value="Register">
-</form>
-</body>
-</html>
-___________________________________________________________________________________________
-SLIP 2
-Q.1) Create a Node.js file that will convert the output "Full Stack!" into reverse string.
-let str = "Full Stack!";
-let reversed = str.split("").reverse().join("");
-console.log("Original String:", str);
-console.log("Reversed String:", reversed);
-Q.2) Using node js create a web page to read two file names from user
-and append contents of first file into second file.
-<!DOCTYPE html>
-<html>
-<head>
-<title>File Append</title>
-</head>
-<body>
-<h2>Append File Content</h2>
-<form action="/append" method="post">
-<label>First File Name:</label><br>
-<input type="text" name="file1" required><br><br>
-<label>Second File Name:</label><br>
-<input type="text" name="file2" required><br><br>
-<input type="submit" value="Append">
-</form>
-</body>
-</html>
-__First install required modules:
-npm init -y
-npm install express body-parser
-__Server Code:
-const express = require("express");
-const fs = require("fs");
-const bodyParser = require("body-parser");
-const app = express();
-app.use(bodyParser.urlencoded({ extended: true }));
-app.get("/", (req, res) => {
-res.sendFile(__dirname + "/index.html");
-});
-app.post("/append", (req, res) => {
-const file1 = req.body.file1;
-const file2 = req.body.file2;
-fs.readFile(file1, "utf8", (err, data) => {
-if (err) {
-return res.send("Error reading first file: " + err.message);
-}
-fs.appendFile(file2, data, (err) => {
-if (err) {
-return res.send("Error appending to second file: " + err.message);
-}
-res.send("Content successfully appended!");
-});
-});
-});
-app.listen(3000, () => {
-console.log("Server running at http://localhost:3000");
-});
-_____________________________________________________________________________
-SLIP 3
-Q.1) Using node js create a User Login System.
-<!DOCTYPE html>
-<html>
-<head>
-<title>User Login</title>
-</head>
-<body>
-<h2>Login Form</h2>
-<form action="/login" method="post">
-<label>Username:</label><br>
-<input type="text" name="username" required><br><br>
-<label>Password:</label><br>
-<input type="password" name="password" required><br><br>
-<input type="submit" value="Login">
-</form>
-</body>
-</html>
-__. Node.js File (app.js)
-const express = require("express");
-const bodyParser = require("body-parser");
-const app = express();
-app.use(bodyParser.urlencoded({ extended: true }));
-const validUser = {
-username: "admin",
-password: "admin123"
-};
-app.get("/", (req, res) => {
-res.sendFile(__dirname + "/index.html");
-});
-app.post("/login", (req, res) => {
-const username = req.body.username;
-const password = req.body.password;
-if (username === validUser.username && password === validUser.password) {
-res.send("<h2>Login Successful â</h2>");
-} else {
-res.send("<h2>Invalid Username or Password â</h2>");
-}
-});
-app.listen(3000, () => {
-console.log("Server running at http://localhost:3000");
-});
-__Steps to Run
-npm init -y
-npm install express body-parser
-node app.js
-Open browser â http://localhost:3000
-Q.2) Create a node.js file that Select all records from the "Teacher" table,
-and find the Teachers whose salary is greater than 20,000.
-const mysql = require("mysql");
-const con = mysql.createConnection({
-host: "localhost",
-user: "root",
-password: "",
-database: "your_database_name"
-});
-con.connect(function(err) {
-if (err) throw err;
-con.query("SELECT * FROM Teacher", function(err, result) {
-if (err) throw err;
-console.log("All Records:");
-console.log(result);
-});
-con.query("SELECT * FROM Teacher WHERE salary > 20000", function(err, result) {
-if (err) throw err;
-console.log("Teachers with salary > 20000:");
-console.log(result);
-});
-});
-__To Run
-npm install mysql
-node app.js
-__________________________________________________________________________________
-SLIP 4
-Q.1) Using node js create an eLearning System.
-<!DOCTYPE html>
-<html>
-<head>
-<title>eLearning System</title>
-</head>
-<body>
-<h2>Available Courses</h2>
-<form action="/enroll" method="post">
-<label>Name:</label><br>
-<input type="text" name="name" required><br><br>
-<label>Select Course:</label><br>
-<select name="course">
-<option value="Full Stack Development">Full Stack Development</option>
-<option value="Data Science">Data Science</option>
-<option value="Machine Learning">Machine Learning</option>
-</select><br><br>
-<input type="submit" value="Enroll">
-</form>
-</body>
-</html>
-__ Node.js File (app.js)
-const express = require("express");
-const bodyParser = require("body-parser");
-const app = express();
-app.use(bodyParser.urlencoded({ extended: true }));
-app.get("/", (req, res) => {
-res.sendFile(__dirname + "/index.html");
-});
-app.post("/enroll", (req, res) => {
-const name = req.body.name;
-const course = req.body.course;
-res.send("<h2>" + name + " enrolled in " + course + " successfully!</h2>");
-});
-app.listen(3000, () => {
-console.log("Server running at http://localhost:3000");
-});
-__Steps to Run
-npm init -y
-npm install express body-parser
-node app.js
-Q.2) Create an HTML form using AngularJS that contain the Student Registration details
-and validate Student first and last name as it should not contain other than alphabets
-and age should be between 18 to 50 and display greeting message depending on current
-time using ng-show (e.g. Good Morning, Good Afternoon, etc.)(Use AJAX).
-<!DOCTYPE html>
-<html ng-app="myApp">
-<head>
-<title>Student Registration</title>
-<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
-</head>
-<body ng-controller="myController">
-<h2>Student Registration Form</h2>
-<form name="regForm" ng-submit="submitForm()">
-First Name:<br>
-<input type="text" ng-model="fname" required>
-<span ng-show="regForm.$submitted && !fname.match(namePattern)">
-Only alphabets allowed
-</span><br><br>
-Last Name:<br>
-<input type="text" ng-model="lname" required>
-<span ng-show="regForm.$submitted && !lname.match(namePattern)">
-Only alphabets allowed
-</span><br><br>
-Age:<br>
-<input type="number" ng-model="age" required>
-<span ng-show="regForm.$submitted && (age < 18 || age > 50)">
-Age must be between 18 and 50
-</span><br><br>
-<input type="submit" value="Register">
-</form>
-<br>
-<h3 ng-show="greeting">{{greeting}}, {{fname}}!</h3>
-<script>
-var app = angular.module("myApp", []);
-app.controller("myController", function($scope, $http) {
-$scope.namePattern = /^[A-Za-z]+$/;
-$scope.submitForm = function() {
-if (!$scope.namePattern.test($scope.fname) ||
-!$scope.namePattern.test($scope.lname) ||
-$scope.age < 18 || $scope.age > 50) {
-return;
-}
-let hour = new Date().getHours();
-if (hour < 12)
-$scope.greeting = "Good Morning";
-else if (hour < 17)
-$scope.greeting = "Good Afternoon";
-else
-$scope.greeting = "Good Evening";
-$http({
-method: "GET",
-url: "https://jsonplaceholder.typicode.com/posts/1"
-}).then(function(response) {
-console.log("AJAX call success");
-}, function(error) {
-console.log("AJAX call failed");
-});
-};
-});
-</script>
-</body>
-</html>
-______________________________________________________________________
-SLIP 5
-Q.1) Create a Node.js file that writes an HTML form, with an upload field.
-__Node.js
-const http = require("http");
-const fs = require("fs");
-const formidable = require("formidable");
-http.createServer(function (req, res) {
-if (req.url == "/upload") {
-const form = new formidable.IncomingForm();
-form.parse(req, function (err, fields, files) {
-const oldPath = files.file.filepath;
-const newPath = __dirname + "/" + files.file.originalFilename;
-fs.rename(oldPath, newPath, function (err) {
-if (err) throw err;
-res.write("File uploaded successfully!");
-res.end();
-});
-});
-} else {
-res.writeHead(200, { "Content-Type": "text/html" });
-res.write(`
-<html>
-<body>
-<h2>File Upload Form</h2>
-<form action="/upload" method="post" enctype="multipart/form-data">
-<input type="file" name="file"><br><br>
-<input type="submit" value="Upload">
-</form>
-</body>
-</html>
-`);
-res.end();
-}
-}).listen(3000);
-__ Run Steps
-npm init -y
-npm install formidable
-node app.js
-Open browser â http://localhost:3000
-Q.2) Using angular js create a SPA to carry out validation for a username entered
-in a textbox. If the textbox is blank, alert âEnter usernameâ. If the number of
-characters is less than three, alert â Username is too shortâ. If value entered
-is appropriate the print âValid usernameâ and password should be minimum 8 characters.
-<!DOCTYPE html>
-<html ng-app="myApp">
-<head>
-<title>Username Validation SPA</title>
-<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
-</head>
-<body ng-controller="myController">
-<h2>User Validation Form</h2>
-<form ng-submit="validate()">
-Username:<br>
-<input type="text" ng-model="username"><br><br>
-Password:<br>
-<input type="password" ng-model="password"><br><br>
-<input type="submit" value="Submit">
-</form>
-<h3>{{message}}</h3>
-<script>
-var app = angular.module("myApp", []);
-app.controller("myController", function($scope) {
-$scope.validate = function() {
-if (!$scope.username || $scope.username.trim() === "") {
-alert("Enter username");
-return;
-}
-if ($scope.username.length < 3) {
-alert("Username is too short");
-return;
-}
-if (!$scope.password || $scope.password.length < 8) {
-alert("Password should be minimum 8 characters");
-return;
-}
-$scope.message = "Valid username";
-};
-});
-</script>
-</body>
-</html>
-_____________________________________________________________________
-SLIP 6
-Q.1) Write angular JS by using ng-click directive to display an alert
-message after clicking the element.
-<!DOCTYPE html>
-<html ng-app="myApp">
-<head>
-<title>ng-click Example</title>
-<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
-</head>
-<body ng-controller="myController">
-<h2>ng-click Demo</h2>
-<button ng-click="showAlert()">Click Me</button>
-<script>
-var app = angular.module("myApp", []);
-app.controller("myController", function($scope) {
-$scope.showAlert = function() {
-alert("Button clicked successfully!");
-};
-});
-</script>
-</body>
-</html>
-Q.2) Create a Node.js file that opens the requested file and returns the
-content to the client. If anything goes wrong, throw a 404 error.
-const http = require("http");
-const fs = require("fs");
-const url = require("url");
-http.createServer(function (req, res) {
-const q = url.parse(req.url, true);
-const filename = "." + q.pathname;
-fs.readFile(filename, function(err, data) {
-if (err) {
-res.writeHead(404, {"Content-Type": "text/html"});
-res.write("404 Not Found");
-return res.end();
-}
-res.writeHead(200, {"Content-Type": "text/html"});
-res.write(data);
-return res.end();
-});
-}).listen(3000);
-__Run
-node app.js
-http://localhost:3000/index.html
-_______________________________________________________________________________
-SLIP 7
-Q.1) Create angular JS Application that show the current Date
-and Time of the System (Use Interval Service)
-<!DOCTYPE html>
-<html ng-app="myApp">
-<head>
-<title>Date & Time</title>
-<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
-</head>
-<body ng-controller="myController">
-<h2>Current Date and Time</h2>
-<h3>{{currentDateTime | date:'yyyy-MM-dd HH:mm:ss'}}</h3>
-<script>
-var app = angular.module("myApp", []);
-app.controller("myController", function($scope, $interval) {
-$scope.currentDateTime = new Date();
-$interval(function() {
-$scope.currentDateTime = new Date();
-}, 1000);
-});
-</script>
-</body>
-</html>
-Q.2) Create a node js file named main.js for event-driven application.
-There should be a main loop that listens for events, and then triggers
-a callback function when one of those events is detected.
-__main.js
-const EventEmitter = require("events");
-const eventEmitter = new EventEmitter();
-eventEmitter.on("greet", function(name) {
-console.log("Hello " + name);
-});
-eventEmitter.on("bye", function() {
-console.log("Goodbye!");
-});
-console.log("Waiting for events...");
-setTimeout(function() {
-eventEmitter.emit("greet", "Student");
-}, 2000);
-setTimeout(function() {
-eventEmitter.emit("bye");
-}, 4000);
-__Run
-node main.js
-____________________________________________________________________________
-SLIP 8
-Q.1) Create a Simple Web Server using node js
-__(app.js)
-const http = require("http");
-const server = http.createServer(function(req, res) {
-res.writeHead(200, { "Content-Type": "text/html" });
-res.write("<h2>Welcome to Simple Node.js Web Server</h2>");
-res.end();
-});
-server.listen(3000);
-____Run
-node app.js
-____Open browser:
-http://localhost:3000
-Q.2) Using angular js display the 10 student details in Table format
-(using ng-repeat directive use Array to store data)
-<!DOCTYPE html>
-<html ng-app="myApp">
-<head>
-<title>Student Table</title>
-<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
-</head>
-<body ng-controller="myController">
-<h2>Student Details</h2>
-<table border="1" cellpadding="10">
-<tr>
-<th>ID</th>
-<th>Name</th>
-<th>Age</th>
-</tr>
-<tr ng-repeat="student in students">
-<td>{{student.id}}</td>
-<td>{{student.name}}</td>
-<td>{{student.age}}</td>
-</tr>
-</table>
-<script>
-var app = angular.module("myApp", []);
-app.controller("myController", function($scope) {
-$scope.students = [
-{id: 1, name: "Amit", age: 20},
-{id: 2, name: "Rahul", age: 21},
-{id: 3, name: "Sneha", age: 19},
-{id: 4, name: "Priya", age: 22},
-{id: 5, name: "Kiran", age: 20},
-{id: 6, name: "Neha", age: 21},
-{id: 7, name: "Rohit", age: 23},
-{id: 8, name: "Pooja", age: 20},
-{id: 9, name: "Vikas", age: 22},
-{id: 10, name: "Anjali", age: 19}
-];
-});
-</script>
-</body>
-</html>
-__________________________________________________________________________________
-SLIP 9
-Q.1) Create a Node.js file that writes an HTML form, with a concatenate two string.
-__ Node.js File (app.js)
-const http = require("http");
-const querystring = require("querystring");
-http.createServer(function(req, res) {
-if (req.method === "POST") {
-let body = "";
-req.on("data", function(chunk) {
-body += chunk;
-});
-req.on("end", function() {
-const data = querystring.parse(body);
-const result = data.str1 + data.str2;
-res.writeHead(200, {"Content-Type": "text/html"});
-res.write("<h2>Concatenated String: " + result + "</h2>");
-res.end();
-});
-} else {
-res.writeHead(200, {"Content-Type": "text/html"});
-res.write(`
-<html>
-<body>
-<h2>Concatenate Two Strings</h2>
-<form method="post">
-Enter String 1: <input type="text" name="str1"><br><br>
-Enter String 2: <input type="text" name="str2"><br><br>
-<input type="submit" value="Concatenate">
-</form>
-</body>
-</html>
-`);
-res.end();
-}
-}).listen(3000);
-__Run
-node app.js
-__Open:
-http://localhost:3000
-Q.2) Create a Node.js file that opens the requested file and returns the content to the client
-If anything goes wrong, throw a 404 error
-__Node.js File (app.js)
-const http = require("http");
-const fs = require("fs");
-const url = require("url");
-http.createServer(function(req, res) {
-const q = url.parse(req.url, true);
-const filename = "." + q.pathname;
-fs.readFile(filename, function(err, data) {
-if (err) {
-res.writeHead(404, {"Content-Type": "text/html"});
-res.end("404 Not Found");
-} else {
-res.writeHead(200, {"Content-Type": "text/html"});
-res.end(data);
-}
-});
-}).listen(3000);
-__Run
-node app.js
-Open in browser:
-http://localhost:3000/index.html
-_________________________________________________________________________
-SLIP 10
-Q.1) Create a Node.js file that demonstrate create college database and table in MySQL
-__Node.js File (app.js)
-const mysql = require("mysql");
-const con = mysql.createConnection({
-host: "localhost",
-user: "root",
-password: ""
-});
-con.connect(function(err) {
-if (err) throw err;
-con.query("CREATE DATABASE college", function(err, result) {
-if (err) throw err;
-console.log("Database created");
-});
-const con2 = mysql.createConnection({
-host: "localhost",
-user: "root",
-password: "",
-database: "college"
-});
-con2.connect(function(err) {
-if (err) throw err;
-const sql = "CREATE TABLE student (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(50), age INT)";
-con2.query(sql, function(err, result) {
-if (err) throw err;
-console.log("Table created");
-});
-});
-});
-__Run
-npm install mysql
-node app.js
-Q.2) Write node js script to build Your Own Node.js Module. Use require (âhttpâ)
-module is a built-in Node module that invokes the functionality of the HTTP library
-to create a local server. Also use the export statement to make functions in
-your
-module available externally. Create a new text file to contain the functions in your
-module called, âmodules.jsâ and add this function to return todayâs date and time.
-__modules.js
-exports.getDateTime = function () {
-return new Date();
-};
-__app.js
-const http = require("http");
-const myModule = require("./modules");
-http.createServer(function (req, res) {
-res.writeHead(200, { "Content-Type": "text/html" });
-res.write("Current Date and Time: " + myModule.getDateTime());
-res.end();
-}).listen(3000);
-__Run
-node app.js
-Open:
-http://localhost:3000
-________________________________________________________________________________
-SLIP 11
-Q.1) Create a Node.js file that demonstrates create Movie database and table in MySQL.
-__app.js
-const mysql = require("mysql");
-const con = mysql.createConnection({
-host: "localhost",
-user: "root",
-password: ""
-});
-con.connect(function(err) {
-if (err) throw err;
-con.query("CREATE DATABASE movie", function(err, result) {
-if (err) throw err;
-console.log("Database created");
-});
-const con2 = mysql.createConnection({
-host: "localhost",
-user: "root",
-password: "",
-database: "movie"
-});
-con2.connect(function(err) {
-if (err) throw err;
-const sql = "CREATE TABLE movies (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(100), year INT)";
-con2.query(sql, function(err, result) {
-if (err) throw err;
-console.log("Table created");
-});
-});
-});
-__Run
-npm install mysql
-node app.js
-Q.2) Write node js application that transfer a file as an attachment on web and enables
-browser to prompt the user to download file using express js
-__app.js
-const express = require("express");
-const path = require("path");
-const app = express();
-app.get("/download", function(req, res) {
-const file = path.join(__dirname, "sample.txt");
-res.download(file);
-});
-app.listen(3000);
-__Run
-npm install express
-node app.js
-Open:
-http://localhost:3000/download
-_________________________________________________________________________________
-SLIP 12
-Q.1) Create a node.js file that Select all records from the "customers" table,
-and display the result object on console.
-__app.js
-const mysql = require("mysql");
-const con = mysql.createConnection({
-host: "localhost",
-user: "root",
-password: "",
-database: "your_database_name"
-});
-con.connect(function(err) {
-if (err) throw err;
-con.query("SELECT * FROM customers", function(err, result) {
-if (err) throw err;
-console.log(result);
-});
-});
-__Run
-npm install mysql
-node app.js
-Q.2) Create an HTML form for Student Feedback Form with Name, Email ID, Mobile No.,
-feedback (Not good, good, very good, excellent) and write a
-JavaScript to validate all field using Regular Expression.
-<!DOCTYPE html>
-<html>
-<head>
-<title>Student Feedback Form</title>
-<script>
-function validateForm() {
-let name = document.getElementById("name").value.trim();
-let email = document.getElementById("email").value.trim();
-let mobile = document.getElementById("mobile").value.trim();
-let feedback = document.querySelector('input[name="feedback"]:checked');
-let namePattern = /^[A-Za-z ]+$/;
-let emailPattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
-let mobilePattern = /^[0-9]{10}$/;
-if (!namePattern.test(name)) {
-alert("Enter valid name (alphabets only)");
-return false;
-}
-if (!emailPattern.test(email)) {
-alert("Enter valid email");
-return false;
-}
-if (!mobilePattern.test(mobile)) {
-alert("Enter valid 10-digit mobile number");
-return false;
-}
-if (!feedback) {
-alert("Please select feedback");
-return false;
-}
-alert("Feedback submitted successfully!");
-return true;
-}
-</script>
-</head>
-<body>
-<h2>Student Feedback Form</h2>
-<form onsubmit="return validateForm()">
-Name:<br>
-<input type="text" id="name" required><br><br>
-Email ID:<br>
-<input type="text" id="email" required><br><br>
-Mobile No:<br>
-<input type="text" id="mobile" required><br><br>
-Feedback:<br>
-<input type="radio" name="feedback" value="Not good"> Not good<br>
-<input type="radio" name="feedback" value="Good"> Good<br>
-<input type="radio" name="feedback" value="Very good"> Very good<br>
-<input type="radio" name="feedback" value="Excellent"> Excellent<br><br>
-<input type="submit" value="Submit">
-</form>
-</body>
-</html>
-_______________________________________________________________________________
-SLIP 13
-Q.1) Create a Node.js file that will convert the output "HELLO WORLD!" into lower-case letters.
-__app.js
-let str = "HELLO WORLD!";
-let lower = str.toLowerCase();
-console.log("Original String:", str);
-console.log("Lowercase String:", lower);
-__Run
-node app.js
-Q.2) Create an HTML form that contain the Student Registration details and write a
-JavaScript to validate Student first and last name as it should not contain other
-than alphabets and age should be between 18 to 50.
-<!DOCTYPE html>
-<html>
-<head>
-<title>Student Registration</title>
-<script>
-function validateForm() {
-let fname = document.getElementById("fname").value.trim();
-let lname = document.getElementById("lname").value.trim();
-let age = parseInt(document.getElementById("age").value);
-let namePattern = /^[A-Za-z]+$/;
-if (!namePattern.test(fname)) {
-alert("First Name should contain only alphabets");
-return false;
-}
-if (!namePattern.test(lname)) {
-alert("Last Name should contain only alphabets");
-return false;
-}
-if (age < 18 || age > 50) {
-alert("Age must be between 18 and 50");
-return false;
-}
-alert("Registration Successful!");
-return true;
-}
-</script>
-</head>
-<body>
-<h2>Student Registration Form</h2>
-<form onsubmit="return validateForm()">
-First Name:<br>
-<input type="text" id="fname" required><br><br>
-Last Name:<br>
-<input type="text" id="lname" required><br><br>
-Age:<br>
-<input type="number" id="age" required><br><br>
-<input type="submit" value="Register">
-</form>
-</body>
-</html>
-__________________________________________________________________________________
-SLIP 14
-Q.1) Create a Simple Web Server using node js.
-__app.js
-const http = require("http");
-http.createServer(function(req, res) {
-res.writeHead(200, { "Content-Type": "text/html" });
-res.write("<h2>Simple Node.js Web Server Running</h2>");
-res.end();
-}).listen(3000);
-__Run
-node app.js
-Open in browser:
-http://localhost:3000
-Q.2) Create an HTML form that contain the Employee Registration details and
-write a JavaScript to validate DOB, Joining Date, and Salary.
-<!DOCTYPE html>
-<html>
-<head>
-<title>Employee Registration</title>
-<script>
-function validateForm() {
-let dob = document.getElementById("dob").value;
-let join = document.getElementById("join").value;
-let salary = document.getElementById("salary").value;
-let dobDate = new Date(dob);
-let joinDate = new Date(join);
-let today = new Date();
-if (dobDate >= today) {
-alert("DOB must be in the past");
-return false;
-}
-if (joinDate <= dobDate) {
-alert("Joining Date must be after DOB");
-return false;
-}
-if (joinDate > today) {
-alert("Joining Date cannot be in future");
-return false;
-}
-let salaryPattern = /^[0-9]+$/;
-if (!salaryPattern.test(salary) || salary <= 0) {
-alert("Enter valid salary");
-return false;
-}
-alert("Registration Successful!");
-return true;
-}
-</script>
-</head>
-<body>
-_____________________________________________________________________________
-SLIP 15
-Q.1) Create a node.js file that Select all records from the "students" table,
-and display the result object on console.
-__app.js
-const mysql = require("mysql");
-const con = mysql.createConnection({
-host: "localhost",
-user: "root",
-password: "",
-database: "your_database_name"
-});
-con.connect(function(err) {
-if (err) throw err;
-con.query("SELECT * FROM students", function(err, result) {
-if (err) throw err;
-console.log(result);
-});
-});
-__Run
-npm install mysql
-node app.js
-Q.2) Create an HTML form for Employee and write a JavaScript to validate name,
-email ID, mobile number, department, joining date using Regular Expression.
-<!DOCTYPE html>
-<html>
-<head>
-<title>Employee Form</title>
-<script>
-function validateForm() {
-let name = document.getElementById("name").value.trim();
-let email = document.getElementById("email").value.trim();
-let mobile = document.getElementById("mobile").value.trim();
-let dept = document.getElementById("dept").value.trim();
-let join = document.getElementById("join").value;
-let namePattern = /^[A-Za-z ]+$/;
-let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-let mobilePattern = /^[0-9]{10}$/;
-let deptPattern = /^[A-Za-z ]+$/;
-if (!namePattern.test(name)) {
-alert("Enter valid name");
-return false;
-}
-if (!emailPattern.test(email)) {
-alert("Enter valid email");
-return false;
-}
-if (!mobilePattern.test(mobile)) {
-alert("Enter valid 10-digit mobile number");
-return false;
-}
-if (!deptPattern.test(dept)) {
-alert("Enter valid department");
-return false;
-}
-if (join === "") {
-alert("Select joining date");
-return false;
-}
-alert("Form submitted successfully!");
-return true;
-}
-</script>
-</head>
-<body>
-<h2>Employee Registration Form</h2>
-<form onsubmit="return validateForm()">
-Name:<br>
-<input type="text" id="name" required><br><br>
-Email ID:<br>
-<input type="text" id="email" required><br><br>
-Mobile No:<br>
-<input type="text" id="mobile" required><br><br>
-Department:<br>
-<input type="text" id="dept" required><br><br>
-Joining Date:<br>
-<input type="date" id="join" required><br><br>
-<input type="submit" value="Submit">
-</form>
-</body>
-</html>
-_______________________________________________________________________________
-SLIP 16
-Q.1) Using node js create a Recipe Book.
-__(app.js)
-const express = require("express");
-const bodyParser = require("body-parser");
-const app = express();
-app.use(bodyParser.urlencoded({ extended: true }));
-let recipes = [];
-app.get("/", function(req, res) {
-let html = `
-<h2>Recipe Book</h2>
-<form method="post" action="/add">
-Recipe Name:<br>
-<input type="text" name="name"><br><br>
-Ingredients:<br>
-<input type="text" name="ingredients"><br><br>
-<input type="submit" value="Add Recipe">
-</form>
-<h3>Recipes:</h3>
-<ul>
-`;
-recipes.forEach(function(r) {
-html += `<li><b>${r.name}</b>: ${r.ingredients}</li>`;
-});
-html += "</ul>";
-res.send(html);
-});
-app.post("/add", function(req, res) {
-recipes.push({
-name: req.body.name,
-ingredients: req.body.ingredients
-});
-res.redirect("/");
-});
-app.listen(3000);
-__Run
-npm init -y
-npm install express body-parser
-node app.js
-Open:
-http://localhost:3000
-Q.2) Create a js file named main.js for event-driven application. There should be a main
-loop that listens for events, and then triggers a call-back function when one of those events is detected.
-__main.js
-const EventEmitter = require("events");
-const emitter = new EventEmitter();
-emitter.on("start", function() {
-console.log("Start event triggered");
-});
-emitter.on("process", function(data) {
-console.log("Processing:", data);
-});
-emitter.on("end", function() {
-console.log("End event triggered");
-});
-console.log("Main loop listening for events...");
-setTimeout(function() {
-emitter.emit("start");
-}, 1000);
-setTimeout(function() {
-emitter.emit("process", "Sample Data");
-}, 2000);
-setTimeout(function() {
-emitter.emit("end");
-}, 3000);
-__Run
-node main.js
-___________________________________________________________________________________
-SLIN 17
-Q.1) Using angular js Create a SPA that show Syllabus content of all subjects
-of M.Sc (CS) Sem-II (use ng-view)
-<!DOCTYPE html>
-<html ng-app="myApp">
-<head>
-<title>MSc CS Sem-II Syllabus</title>
-<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
-<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-route.js"></script>
-</head>
-<body>
-<h2>M.Sc (CS) Sem-II Syllabus</h2>
-<a href="#!ds">Data Science</a> |
-<a href="#!os">Operating System</a> |
-<a href="#!java">Java</a>
-<div ng-view></div>
-<script>
-var app = angular.module("myApp", ["ngRoute"]);
-app.config(function($routeProvider) {
-$routeProvider
-.when("/ds", {
-template: "<h3>Data Science</h3><p>Data preprocessing, visualization, ML basics</p>"
-})
-.when("/os", {
-template: "<h3>Operating System</h3><p>Processes, scheduling, memory
-management</p>"
-})
-.when("/java", {
-template: "<h3>Java</h3><p>OOP concepts, collections, exception handling</p>"
-})
-.otherwise({
-template: "<h3>Welcome</h3><p>Select a subject to view syllabus</p>"
-});
-});
-</script>
-</body>
-</html>
-Q.2) Using angular js display the 10 student details in Table format
-(using ng-repeat directive use Array to store data)
-<!DOCTYPE html>
-<html ng-app="myApp">
-<head>
-<title>Student Table</title>
-<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
-</head>
-<body ng-controller="myController">
-<h2>Student Details</h2>
-<table border="1" cellpadding="10">
-<tr>
-<th>ID</th>
-<th>Name</th>
-<th>Age</th>
-</tr>
-<tr ng-repeat="s in students">
-<td>{{s.id}}</td>
-<td>{{s.name}}</td>
-<td>{{s.age}}</td>
-</tr>
-</table>
-<script>
-var app = angular.module("myApp", []);
-app.controller("myController", function($scope) {
-$scope.students = [
-{id: 1, name: "Amit", age: 20},
-{id: 2, name: "Rahul", age: 21},
-{id: 3, name: "Sneha", age: 19},
-{id: 4, name: "Priya", age: 22},
-{id: 5, name: "Kiran", age: 20},
-{id: 6, name: "Neha", age: 21},
-{id: 7, name: "Rohit", age: 23},
-{id: 8, name: "Pooja", age: 20},
-{id: 9, name: "Vikas", age: 22},
-{id: 10, name: "Anjali", age: 19}
-];
-});
-</script>
-</body>
-</html>
-_________________________________________________________________________________
-SLIUP 18
-Q.1) Using node js create a User Login System
-__1. index.html
-<!DOCTYPE html>
-<html>
-<head>
-<title>Login</title>
-</head>
-<body>
-<h2>User Login</h2>
-<form action="/login" method="post">
-Username:<br>
-<input type="text" name="username" required><br><br>
-Password:<br>
-<input type="password" name="password" required><br><br>
-<input type="submit" value="Login">
-</form>
-</body>
-</html>
-__2. app.js
-const express = require("express");
-const bodyParser = require("body-parser");
-const app = express();
-app.use(bodyParser.urlencoded({ extended: true }));
-const user = {
-username: "admin",
-password: "1234"
-};
-app.get("/", function(req, res) {
-res.sendFile(__dirname + "/index.html");
-});
-app.post("/login", function(req, res) {
-const { username, password } = req.body;
-if (username === user.username && password === user.password) {
-res.send("<h2>Login Successful</h2>");
-} else {
-res.send("<h2>Invalid Username or Password</h2>");
-}
-});
-app.listen(3000);
-__Run
-npm init -y
-npm install express body-parser
-node app.js
-Open:
-http://localhost:3000
-Q.2) Create a node.js file that Select all records from the "customers" table,
-and find the customers whose name starts from âAâ.
-__app.js
-const mysql = require("mysql");
-const con = mysql.createConnection({
-host: "localhost",
-user: "root",
-password: "",
-database: "your_database_name"
-});
-con.connect(function(err) {
-if (err) throw err;
-con.query("SELECT * FROM customers", function(err, result) {
-if (err) throw err;
-console.log("All Customers:");
-console.log(result);
-});
-con.query("SELECT * FROM customers WHERE name LIKE 'A%'", function(err, result) {
-if (err) throw err;
-console.log("Customers whose name starts with A:");
-console.log(result);
-});
-});
-__Run
-npm install mysql
-node app.js
-________________________________________________________________________________________
-SLIP 19
-Q.1) Create a Node.js file that will convert the output "Hello World!" into upper-case letters.
-__app.js
-let str = "Hello World!";
-let upper = str.toUpperCase();
-console.log("Original String:", str);
-console.log("Uppercase String:", upper);
-__Run
-node app.js
-Q.2) Using angular js create a SPA to accept the details such as name, mobile number,
-pin code and email address and make validation. Name should contain character only,
-address should contain SPPU M.Sc. Computer Science Syllabus 2023-24, mobile number
-should contain only 10 digit, Pin code should contain only 6 digit, email id should contain only one @, . Symbol.
-<!DOCTYPE html>
-<html ng-app="myApp">
-<head>
-<title>Student Details SPA</title>
-<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
-</head>
-<body ng-controller="myController">
-<h2>Student Details Form</h2>
-<form ng-submit="validate()">
-Name:<br>
-<input type="text" ng-model="name"><br><br>
-Address:<br>
-<input type="text" ng-model="address"><br><br>
-Mobile:<br>
-<input type="text" ng-model="mobile"><br><br>
-Pin Code:<br>
-<input type="text" ng-model="pincode"><br><br>
-Email:<br>
-<input type="text" ng-model="email"><br><br>
-<input type="submit" value="Submit">
-</form>
-<h3>{{message}}</h3>
-<script>
-var app = angular.module("myApp", []);
-app.controller("myController", function($scope) {
-$scope.validate = function() {
-let namePattern = /^[A-Za-z ]+$/;
-let mobilePattern = /^[0-9]{10}$/;
-let pinPattern = /^[0-9]{6}$/;
-let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-if (!namePattern.test($scope.name)) {
-alert("Name should contain only characters");
-return;
-}
-if ($scope.address !== "SPPU M.Sc. Computer Science Syllabus 2023-24") {
-alert("Address must be exactly: SPPU M.Sc. Computer Science Syllabus 2023-24");
-return;
-}
-if (!mobilePattern.test($scope.mobile)) {
-alert("Mobile number must be 10 digits");
-return;
-}
-if (!pinPattern.test($scope.pincode)) {
-alert("Pin code must be 6 digits");
-return;
-}
-if (!emailPattern.test($scope.email)) {
-alert("Enter valid email");
-return;
-}
-$scope.message = "All details are valid!";
-};
-});
-</script>
-</body>
-</html>
-______________________________________________________________________________________
-SLIP 20
-Q.1) Create a Node.js file that demonstrate create student database and table in MySQL
-__app.js
-const mysql = require("mysql");
-const con = mysql.createConnection({
-host: "localhost",
-user: "root",
-password: ""
-});
-con.connect(function(err) {
-if (err) throw err;
-con.query("CREATE DATABASE studentdb", function(err, result) {
-if (err) throw err;
-console.log("Database created");
-});
-const con2 = mysql.createConnection({
-host: "localhost",
-user: "root",
-password: "",
-database: "studentdb"
-});
-con2.connect(function(err) {
-if (err) throw err;
-const sql = "CREATE TABLE students (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(50), age INT)";
-con2.query(sql, function(err, result) {
-if (err) throw err;
-console.log("Table created");
-});
-});
-});
-__Run
-npm install mysql
-node app.js
-Q.2) Using angular js create a SPA to carry out validation for a username entered in a textbox.
-If the textbox is blank, alert âEnter usernameâ. If the number of characters is less than three,
-alert â Username is too shortâ. If value entered is appropriate the print âValid usernameâ
-and password should be minimum 8 characters
-<!DOCTYPE html>
-<html ng-app="myApp">
-<head>
-<title>Username Validation</title>
-<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
-</head>
-<body ng-controller="myController">
-<h2>User Validation Form</h2>
-<form ng-submit="validate()">
-Username:<br>
-<input type="text" ng-model="username"><br><br>
-Password:<br>
-<input type="password" ng-model="password"><br><br>
-<input type="submit" value="Submit">
-</form>
-<h3>{{message}}</h3>
-<script>
-var app = angular.module("myApp", []);
-app.controller("myController", function($scope) {
-$scope.validate = function() {
-if (!$scope.username || $scope.username.trim() === "") {
-alert("Enter username");
-return;
-}
-if ($scope.username.length < 3) {
-alert("Username is too short");
-return;
-}
-if (!$scope.password || $scope.password.length < 8) {
-alert("Password should be minimum 8 characters");
-return;
-}
-$scope.message = "Valid username";
-};
-});
-</script>
-</body>
-</html>
-_________________________________________________________________________________________
-SLIP 21
-Q.1) Create a Node.js file that demonstrate create Movie database and table in MySQL
-__app.js
-const mysql = require("mysql");
-const con = mysql.createConnection({
-host: "localhost",
-user: "root",
-password: ""
-});
-con.connect(function(err) {
-if (err) throw err;
-con.query("CREATE DATABASE movie_db", function(err, result) {
-if (err) throw err;
-console.log("Database created");
-});
-const con2 = mysql.createConnection({
-host: "localhost",
-user: "root",
-password: "",
-database: "movie_db"
-});
-con2.connect(function(err) {
-if (err) throw err;
-const sql = "CREATE TABLE movies (id INT AUTO_INCREMENT PRIMARY KEY, title VARCHAR(100), year INT)";
-con2.query(sql, function(err, result) {
-if (err) throw err;
-console.log("Table created");
-});
-});
-});
-__Run
-npm install mysql
-node app.js
-Q.2) Write node js application that transfer a file as an attachment on web and
-enables browser to prompt the user to download file using express js.
-__app.js
-const express = require("express");
-const path = require("path");
-const app = express();
-app.get("/download", function(req, res) {
-const filePath = path.join(__dirname, "file.txt");
-res.download(filePath);
-});
-app.listen(3000);
-__Run
-npm install express
-node app.js
-Open:
-http://localhost:3000/download
-_______________________________________________________________________________________
-SLIP 22
-Q.1) Using node js create an Employee Registration Form validation.
-__1. index.html
-<!DOCTYPE html>
-<html>
-<head>
-<title>Employee Registration</title>
-</head>
-<body>
-<h2>Employee Registration Form</h2>
-<form action="/register" method="post">
-Name:<br>
-<input type="text" name="name"><br><br>
-Email:<br>
-<input type="text" name="email"><br><br>
-Mobile:<br>
-<input type="text" name="mobile"><br><br>
-Salary:<br>
-<input type="text" name="salary"><br><br>
-<input type="submit" value="Register">
-</form>
-</body>
-</html>
-__2. app.js
-const express = require("express");
-const bodyParser = require("body-parser");
-const app = express();
-app.use(bodyParser.urlencoded({ extended: true }));
-app.get("/", (req, res) => {
-res.sendFile(__dirname + "/index.html");
-});
-app.post("/register", (req, res) => {
-const { name, email, mobile, salary } = req.body;
-const namePattern = /^[A-Za-z ]+$/;
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const mobilePattern = /^[0-9]{10}$/;
-const salaryPattern = /^[0-9]+$/;
-if (!namePattern.test(name)) {
-return res.send("Invalid Name");
-}
-if (!emailPattern.test(email)) {
-return res.send("Invalid Email");
-}
-if (!mobilePattern.test(mobile)) {
-return res.send("Invalid Mobile Number");
-}
-if (!salaryPattern.test(salary)) {
-return res.send("Invalid Salary");
-}
-res.send("Employee Registered Successfully");
-});
-app.listen(3000);
-__Run
-npm init -y
-npm install express body-parser
-node app.js
-Open:
-http://localhost:3000
-Q.2) Create a js file named main.js for event-driven application. There should be a main
-loop that listens for events, and then triggers a callback function when one of those events is detected.
-__main.js
-const EventEmitter = require("events");
-const eventEmitter = new EventEmitter();
-eventEmitter.on("login", function(user) {
-console.log("User logged in:", user);
-});
-eventEmitter.on("logout", function(user) {
-console.log("User logged out:", user);
-});
-console.log("Main loop listening for events...");
-setTimeout(function() {
-eventEmitter.emit("login", "Admin");
-}, 2000);
-setTimeout(function() {
-eventEmitter.emit("logout", "Admin");
-}, 4000);
-___Run
-node main.js
-__________________________________________________________________________________________________
-SLIP 23
-Q.1) Write node js script to interact with the file system, and serve a web page from a File
-__app.js
-const http = require("http");
-const fs = require("fs");
-http.createServer(function(req, res) {
-fs.readFile("index.html", function(err, data) {
-if (err) {
-res.writeHead(404, { "Content-Type": "text/html" });
-res.end("404 Not Found");
-} else {
-res.writeHead(200, { "Content-Type": "text/html" });
-res.write(data);
-res.end();
-}
-});
-}).listen(3000);
-___Run
-node app.js
-Open:
-http://localhost:3000
-__index.html
-<!DOCTYPE html>
-<html>
-<head>
-<title>File System Web Page</title>
-</head>
-<body>
-<h2>Welcome to Node.js File System Example</h2>
-<p>This page is served from a file using fs module.</p>
-</body>
-</html>
-Q.2) Write node js script to build Your Own Node.js Module. Use require (âhttpâ) module 
-is a built-in Node module that invokes the functionality of the HTTP library to create
-a local server. Also use the export statement to make functions in your module available
-externally. Create a new text file to contain the functions in your module called,
-âmodules.jsâ and add this function to return todayâs date and time.
-___1. modules.js (Custom Module)
-exports.getDateTime = function() {
-return new Date();
-};
-____2. main.js
-const http = require("http");
-const myModule = require("./modules");
-http.createServer(function(req, res) {
-res.writeHead(200, { "Content-Type": "text/html" });
-res.write("Current Date and Time: " + myModule.getDateTime());
-res.end();
-}).listen(3000);
-___Run
-node main.js
-Open:
-http://localhost:3000
-_________________________________________________________________________________________
-SLIP 24
-Q.1) Using node js create an eLearning System
-<!DOCTYPE html>
-<html>
-<head>
-<title>eLearning System</title>
-</head>
-<body>
-<h2>Available Courses</h2>
-<form action="/enroll" method="post">
-<label>Name:</label><br>
-<input type="text" name="name" required><br><br>
-<label>Select Course:</label><br>
-<select name="course">
-<option value="Full Stack Development">Full Stack Development</option>
-<option value="Data Science">Data Science</option>
-<option value="Machine Learning">Machine Learning</option>
-</select><br><br>
-<input type="submit" value="Enroll">
-</form>
-</body>
-</html>
-__ Node.js File (app.js)
-const express = require("express");
-const bodyParser = require("body-parser");
-const app = express();
-app.use(bodyParser.urlencoded({ extended: true }));
-app.get("/", (req, res) => {
-res.sendFile(__dirname + "/index.html");
-});
-app.post("/enroll", (req, res) => {
-const name = req.body.name;
-const course = req.body.course;
-res.send("<h2>" + name + " enrolled in " + course + " successfully!</h2>");
-});
-app.listen(3000, () => {
-console.log("Server running at http://localhost:3000");
-});
-__Steps to Run
-npm init -y
-npm install express body-parser
-node app.js
-Q.2) Using angular js create a SPA to carry out validation for a username entered in a textbox.
-If the textbox is blank, alert âEnter usernameâ. If the number of characters is less than three,
-alert â Username is too shortâ. If value entered is appropriate the print
-âValid usernameâ and password should be minimum 8 characters
-<!DOCTYPE html>
-<html ng-app="myApp">
-<head>
-<title>Username Validation SPA</title>
-<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
-</head>
-<body ng-controller="myController">
-<h2>User Validation</h2>
-<form ng-submit="validate()">
-Username:<br>
-<input type="text" ng-model="username"><br><br>
-Password:<br>
-<input type="password" ng-model="password"><br><br>
-<input type="submit" value="Submit">
-</form>
-<h3>{{message}}</h3>
-<script>
-var app = angular.module("myApp", []);
-app.controller("myController", function($scope) {
-$scope.validate = function() {
-if (!$scope.username || $scope.username.trim() === "") {
-alert("Enter username");
-return;
-}
-if ($scope.username.length < 3) {
-alert("Username is too short");
-return;
-}
-if (!$scope.password || $scope.password.length < 8) {
-alert("Password should be minimum 8 characters");
-return;
-}
-$scope.message = "Valid username";
-};
-});
-</script>
-</body>
-</html>
-___________________________________________________________________________________________
-SLIP 25
-Q.1) Create an angular JS Application that shows the location of the current web page.
-<!DOCTYPE html>
-<html ng-app="myApp">
-<head>
-<title>Page Location</title>
-<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
-</head>
-<body ng-controller="myController">
-<h2>Current Web Page Location</h2>
-<p><b>URL:</b> {{url}}</p>
-<p><b>Protocol:</b> {{protocol}}</p>
-<p><b>Host:</b> {{host}}</p>
-<p><b>Path:</b> {{path}}</p>
-<script>
-var app = angular.module("myApp", []);
-app.controller("myController", function($scope, $location) {
-$scope.url = $location.absUrl();
-$scope.protocol = $location.protocol();
-$scope.host = $location.host();
-$scope.path = $location.path();
-});
-</script>
-</body>
-</html>
-Q.2) Create a js file named main.js for event-driven application. There should be a main
-loop that listens for events, and then triggers a callback function when one of those events is detected.
-___main.js
-const EventEmitter = require("events");
-const eventEmitter = new EventEmitter();
-eventEmitter.on("start", function() {
-console.log("Start event detected");
-});
-eventEmitter.on("process", function(data) {
-console.log("Processing data:", data);
-});
-eventEmitter.on("end", function() {
-console.log("End event detected");
-});
-console.log("Main loop is listening for events...");
-setTimeout(function() {
-eventEmitter.emit("start");
-}, 1000);
-setTimeout(function() {
-eventEmitter.emit("process", "Sample Input");
-}, 2000);
-setTimeout(function() {
-eventEmitter.emit("end");
-}, 3000);
-___Run
-node main.js
-____________________________@#$%^&*_______________________________________
-        
-    <!-- <div>
-        <!DOCTYPE html>
-        <html lang="en">
+        A. Find and Remove Null Values
+(Slips 2, 14, 23)
 
-        <head>
-            <meta charset="UTF-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>Chocolate</title>
-        </head>
+Python
+import pandas as pd
+import numpy as np
 
-        <body>
-         
-         <div id="main">
+# Creating a sample dataset with null values (replace with pd.read_csv('your_file.csv') if needed)
+data = {
+    'Name': ['Amit', 'Riya', 'Sohan', 'Priya', 'Karan'],
+    'Age': [24, np.nan, 22, 26, np.nan],
+    'Salary': [50000, 60000, np.nan, 75000, 55000],
+    'City': ['Pune', 'Mumbai', 'Delhi', np.nan, 'Pune']
+}
+df = pd.DataFrame(data)
+print("Original Dataset:\n", df)
 
-        <header>
-            <div class="logo">CHOCOLATE</div>
-            <nav class="d-flex">
-                <ul>
-                    <li>HOME</li>
-                    <li>ABOUT</li>
-                    <li>PRODUCTS</li>
-                    <li>CONTACT</li>
-                </ul>
-            </nav>
-        </header>
+# Find null values
+print("\nNull values per column:\n", df.isnull().sum())
+print("\nTotal null values:", df.isnull().sum().sum())
 
-        <div id="page1">
+# Remove rows containing any null values
+df_cleaned = df.dropna()
+print("\nCleaned Dataset (Nulls Removed):\n", df_cleaned)
+B. Scatter Plot & Categorical-to-Numeric Conversion (Iris Dataset)
+(Slips 1, 10)
 
-            <div class="wrapper-coco-div d-flex">
-                <div class="overlay">
-                </div>
-                <div class="coco-div1 m-size res-img-sz">
-                    <img class="img" src="/img/coco1.jpg" alt="">
-                    <img class="img" src="/img/coco2.jpg" alt="">
-                    <img class="img" src="/img/coco3.jpg" alt="">
-                    <img class="img" src="/img/coco4.jpg" alt="">
-                    <img class="img" src="/img/coco5.jpg" alt="">
-                    <img class="img" src="/img/coco6.jpg" alt="">
-                </div>
-                <div class="coco-div2 m-size res-img-sz">
-                    <img class="img" src="/img/coco5.jpg" alt="">
-                    <img class="img" src="/img/coco6.jpg" alt="">
-                    <img class="img" src="/img/coco4.jpg" alt="">
-                    <img class="img" src="/img/coco2.jpg" alt="">
-                    <img class="img" src="/img/coco3.jpg" alt="">
-                    <img class="img" src="/img/coco1.jpg" alt="">
+Python
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.datasets import load_iris
+from sklearn.preprocessing import LabelEncoder
 
-                </div>
-                <div class="coco-div3 m-size res-img-sz">
-                    <img class="img" src="/img/coco2.jpg" alt="">
-                    <img class="img" src="/img/coco3.jpg" alt="">
-                    <img class="img" src="/img/coco1.jpg" alt="">
-                    <img class="img" src="/img/coco6.jpg" alt="">
-                    <img class="img" src="/img/coco4.jpg" alt="">
-                    <img class="img" src="/img/coco5.jpg" alt="">
-                </div>
-                <div class="coco-div4 m-size res-img-sz">
-                    <img class="img" src="/img/coco1.jpg" alt="">
-                    <img class="img" src="/img/coco2.jpg" alt="">
-                    <img class="img" src="/img/coco3.jpg" alt="">
-                    <img class="img" src="/img/coco4.jpg" alt="">
-                    <img class="img" src="/img/coco5.jpg" alt="">
-                    <img class="img" src="/img/coco6.jpg" alt="">
-                </div>
-                <div class="coco-div5 m-size res-img-sz">
-                    <img class="img" src="/img/coco5.jpg" alt="">
-                    <img class="img" src="/img/coco6.jpg" alt="">
-                    <img class="img" src="/img/coco4.jpg" alt="">
-                    <img class="img" src="/img/coco2.jpg" alt="">
-                    <img class="img" src="/img/coco3.jpg" alt="">
-                    <img class="img" src="/img/coco1.jpg" alt="">
-                </div>
-                <div class="coco-div6 m-size res-img-sz">
-                    <img class="img" src="/img/coco2.jpg" alt="">
-                    <img class="img" src="/img/coco3.jpg" alt="">
-                    <img class="img" src="/img/coco1.jpg" alt="">
-                    <img class="img" src="/img/coco6.jpg" alt="">
-                    <img class="img" src="/img/coco4.jpg" alt="">
-                    <img class="img" src="/img/coco5.jpg" alt="">
-                </div>
-                <div class="coco-div7 m-size res-img-sz">
-                    <img class="img" src="/img/coco1.jpg" alt="">
-                    <img class="img" src="/img/coco2.jpg" alt="">
-                    <img class="img" src="/img/coco3.jpg" alt="">
-                    <img class="img" src="/img/coco4.jpg" alt="">
-                    <img class="img" src="/img/coco5.jpg" alt="">
-                    <img class="img" src="/img/coco6.jpg" alt="">
-                </div>
-                <div class="coco-div8 m-size res-img-sz">
-                    <img class="img" src="/img/coco5.jpg" alt="">
-                    <img class="img" src="/img/coco6.jpg" alt="">
-                    <img class="img" src="/img/coco4.jpg" alt="">
-                    <img class="img" src="/img/coco2.jpg" alt="">
-                    <img class="img" src="/img/coco3.jpg" alt="">
-                    <img class="img" src="/img/coco1.jpg" alt="">
+# Load Iris dataset
+iris = load_iris()
+df = pd.DataFrame(iris.data, columns=iris.feature_names)
+df['species'] = [iris.target_names[i] for i in iris.target]
 
-                </div>
-                <div class="coco-div9 m-size res-img-sz">
-                    <img class="img" src="/img/coco2.jpg" alt="">
-                    <img class="img" src="/img/coco3.jpg" alt="">
-                    <img class="img" src="/img/coco1.jpg" alt="">
-                    <img class="img" src="/img/coco6.jpg" alt="">
-                    <img class="img" src="/img/coco4.jpg" alt="">
-                    <img class="img" src="/img/coco5.jpg" alt="">
-                </div>
-            </div>
-            <div class="heading-dv d-flex">
-                <h1>CHOCOLATE</h1>
-            </div>
-        </div>
-        <div id="page2">
-            <div class="tp-cont-dv">
-                <div class="verti-scrol">
-                    <p>We believe chocolate should be an experience, not just a treat</p>
-                </div>
-            </div>
-            <div class="btm-cont-dv">
-                <div class="row1-dv-p2">
-                    <div class="dv-spin d-flex">
-                        <div class="mg-dv">INDULGE PURE </div>
-                        <div class="dv-vd"><video class="dv-vid-trn"
-                                src="/video/7012967-hd_1080_1350_25fps.mp4" autoplay loop
-                                muted></video> </div>
-                        <div class="mg-dv">BLISS</div>
-                    </div>
-                </div>
-                <div class="row2-dv-p2">
-                    <div class="dv-spin2 d-flex">
+# Scatter Plot
+plt.figure(figsize=(8, 6))
+sns.scatterplot(data=df, x='sepal length (cm)', y='petal length (cm)', hue='species', s=80)
+plt.title('Iris Dataset: Sepal Length vs Petal Length')
+plt.xlabel('Sepal Length (cm)')
+plt.ylabel('Petal Length (cm)')
+plt.show()
 
-                        <div class="dv-vd2"><video class="dv-vid-trn2"
-                                src="/video/5660672-hd_1366_720_30fps.mp4" autoplay loop
-                                muted></video> </div>
-                        <div class="mg-dv2"> MELT YOUR HEART </div>
+# Convert categorical 'species' column to numeric
+le = LabelEncoder()
+df['species_numeric'] = le.fit_transform(df['species'])
 
-                    </div>
-                </div>
+print("Dataset after converting categorical values to numeric:")
+print(df[['species', 'species_numeric']].drop_duplicates())
+print("\nSample rows:\n", df.head())
+2. Association Rules
+Apriori Algorithm on Groceries Dataset (min_support = 0.25)
+(Slips 1, 22, 26)
 
-            </div>
-        </div>
-        <div id="page3">
-            <div class="slider-dv">
-                <div class="slider-wrapper d-flex">
-                    <div class="span  d-flex">LINDT <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">FERRERO <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">GODIVA <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">TOBLERONE <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">CADBURY <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">KITKAT <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">NESTLÉ <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">HERSHEY <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">GALAXY <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">AMUL <div class="circlefont"><i class="fa-solid fa-arrow-right"></i></div>
-                    </div>
-                    <div class="span  d-flex">LINDT <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">FERRERO <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">GODIVA <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">TOBLERONE <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">CADBURY <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">KITKAT <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">NESTLÉ <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">HERSHEY <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">GALAXY <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">AMUL <div class="circlefont"><i class="fa-solid fa-arrow-right"></i></div>
-                    </div>
-                    <div class="span  d-flex">LINDT <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">FERRERO <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">GODIVA <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">TOBLERONE <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">CADBURY <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">KITKAT <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">NESTLÉ <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">HERSHEY <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">GALAXY <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">AMUL <div class="circlefont"><i class="fa-solid fa-arrow-right"></i></div>
-                    </div>
-                    <div class="span  d-flex">LINDT <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">FERRERO <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">GODIVA <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">TOBLERONE <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">CADBURY <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">KITKAT <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">NESTLÉ <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">HERSHEY <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">GALAXY <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">AMUL <div class="circlefont"><i class="fa-solid fa-arrow-right"></i></div>
-                    </div>
-                    <div class="span  d-flex">LINDT <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">FERRERO <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">GODIVA <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">TOBLERONE <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">CADBURY <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">KITKAT <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">NESTLÉ <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">HERSHEY <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">GALAXY <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">AMUL <div class="circlefont"><i class="fa-solid fa-arrow-right"></i></div>
-                    </div>
-                    <div class="span  d-flex">LINDT <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">FERRERO <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">GODIVA <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">TOBLERONE <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">CADBURY <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">KITKAT <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">NESTLÉ <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">HERSHEY <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">GALAXY <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">AMUL <div class="circlefont"><i class="fa-solid fa-arrow-right"></i></div>
-                    </div>
-                    <div class="span  d-flex">LINDT <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">FERRERO <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">GODIVA <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">TOBLERONE <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">CADBURY <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">KITKAT <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">NESTLÉ <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">HERSHEY <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">GALAXY <div class="circlefont"><i class="fa-solid fa-arrow-right"></i>
-                        </div>
-                    </div>
-                    <div class="span d-flex">AMUL <div class="circlefont"><i class="fa-solid fa-arrow-right"></i></div>
-                    </div>
-                </div>
+Python
+import pandas as pd
+from mlxtend.preprocessing import TransactionEncoder
+from mlxtend.frequent_patterns import apriori, association_rules
 
+# Sample groceries dataset (or load CSV and split rows into lists)
+transactions = [
+    ['milk', 'bread', 'butter'],
+    ['milk', 'bread', 'eggs'],
+    ['milk', 'butter'],
+    ['bread', 'butter', 'jam'],
+    ['milk', 'bread', 'butter', 'eggs'],
+    ['milk', 'bread'],
+    ['bread', 'eggs'],
+    ['milk', 'butter', 'eggs']
+]
 
-            </div>
-            <div class="md-p3-sec">
-                <div class="txt-p3-wrapper">
-                    <div class="p3-row1 d-flex">
-                        <p class="p1">Indulge in pure cocoa bliss that awakens your senses and leaves a lingering
-                            richness with
-                            every bite.</p>
-                    </div>
-                    <div class="p3-row1 d-flex">
-                        <p class="p2">Crafted with passion, our chocolates melt effortlessly to create an experience of
-                            warmth and
-                        </p>
-                    </div>
-                    <div class="p3-row1 d-flex">
-                        <p class="p3">Every bite is a moment of luxury, combining fine textures, deep flavors, and
-                            smooth
-                        </p>
-                    </div>
-                    <div class="p3-row1 d-flex">
-                        <p class="p4">Sweetness wrapped in artisan magic, made by hand using the finest cocoa and </p>
-                    </div>
-                    <div class="p3-row1 d-flex">
-                        <p class="p5">Premium chocolates designed for every mood, from moments of joy to </p>
-                    </div>
-                </div>
-                <div class="btm-p3-hed">Cocoa Madness</div>
-            </div>
-        </div>
-        <!-- <div id="page4">
-            <div class="p4-mid-cont">
-                <div class="back-headding ">
-                    <div class="dv-Snickers wd-cal d-flex">
-                        <h1>Snickers</h1>
-                        <div class="wraper-snikers d-flex">
-                            <img class="snikers"
-                                src="/img/snikers_bucket_animation-removebg-preview.png"
-                                alt="snikers_bucket">
-                        </div>
-                    </div>
-                    <div class="dv-Galaxy wd-cal d-flex">
-                        <h1>Galaxy</h1>
-                        <div class="wraper-snikers d-flex">
-                            <img class="galaxy"
-                                src="/img/Galaxy_bucket_animation-removebg-preview.png.png"
-                                alt="snikers_bucket">
-                        </div>
-                    </div>
-                    <div class="dv-Lindt wd-cal d-flex">
-                        <h1>Lindt</h1>
-                        <div class="wraper-snikers d-flex">
-                            <img class="lindt"
-                                src="/img/Lindt_bucket_animation-removebg-preview.png.png"
-                                alt="snikers_bucket">
-                        </div>
-                    </div>
-                    <div class="dv-Milkybar wd-cal d-flex">
-                        <h1>Milkybar</h1>
-                        <div class="wraper-snikers d-flex">
-                            <img class="milkybar"
-                                src="/img/milkybar_bucket_animation-removebg-preview.png.png"
-                                alt="snikers_bucket">
-                        </div>
-                    </div>
-                    <div class="dv-Fabelle wd-cal d-flex">
-                        <h1>Fabelle</h1>
-                        <div class="wraper-snikers d-flex">
-                            <img class="fabelle"
-                                src="/img/Fabelle_bucket_animation-removebg-preview.png.png"
-                                alt="snikers_bucket">
-                        </div>
-                    </div>
-                </div>
-            </div>
+# One-hot encode the transactions
+te = TransactionEncoder()
+te_ary = te.fit(transactions).transform(transactions)
+df = pd.DataFrame(te_ary, columns=te.columns_)
 
+# Apply Apriori with min_support = 0.25
+frequent_itemsets = apriori(df, min_support=0.25, use_colnames=True)
+print("Frequent Itemsets (min_support=0.25):\n", frequent_itemsets)
 
-        </div> -->
-        <!-- <div id="page5">
-            <video id="mainVideo" src="video/252951_medium.mp4" autoplay muted loop></video>
-            <div class="strip-container">
-                <div class="video-strip st-1" style="--i: 0"></div>
-                <div class="video-strip st-2" style="--i: 1"></div>
-                <div class="video-strip st-3" style="--i: 2"></div>
-                <div class="video-strip st-4" style="--i: 3"></div>
-                <div class="video-strip st-5" style="--i: 4"></div>
-                <div class="video-strip st-6" style="--i: 5"></div>
-                <div class="video-strip st-7" style="--i: 6"></div>
-                <div class="video-strip st-8" style="--i: 7"></div>
-                <div class="video-strip st-9" style="--i: 8"></div>
-                <div class="video-strip st-10" style="--i: 9"></div>
-            </div>
-        </div>
-        <div id="page6">
-            <div class="wrapper-txt-p6">
-                <div class="scale-dv"></div>
-                <p class="d-flex">DeryMilk -------------------------------</p>
-            </div>
-            <div class="wrapper-txt-p6">
-                <div class="scale-dv"></div>
-                <p class="d-flex">CocoaCharm -------------------------------</p>
-            </div>
-            <div class="wrapper-txt-p6">
-                <div class="scale-dv"></div>
-                <p class="d-flex">MeltMuse -------------------------------</p>
-            </div>
-            <div class="wrapper-txt-p6">
-                <div class="scale-dv"></div>
-                <p class="d-flex">VelvetBite -------------------------------</p>
-            </div>
-            <div class="wrapper-txt-p6">
-                <div class="scale-dv"></div>
-                <p class="d-flex">ChocoCrave -------------------------------</p>
-            </div>
-            <div class="wrapper-txt-p6">
-                <div class="scale-dv"></div>
-                <p class="d-flex">TruffleTide -------------------------------</p>
-            </div>
-            <div class="wrapper-txt-p6">
-                <div class="scale-dv"></div>
-                <p class="d-flex">DarkLuxe -------------------------------</p>
-            </div>
-        </div> -->
+# Generate Association Rules
+rules = association_rules(frequent_itemsets, metric="confidence", min_threshold=0.5)
+print("\nAssociation Rules:\n", rules[['antecedents', 'consequents', 'support', 'confidence', 'lift']])
+3. Regression Models
+A. Simple Linear Regression (House Price / Salary Positions)
+(Slips 2, 4, 7, 13, 16, 22)
 
+Python
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error, r2_score
 
-        <script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-        <script src="script.js"></script>
-    </div>
+# Load dataset (e.g., 'house_price.csv' or 'Salary_positions.csv')
+# df = pd.read_csv('Salary_positions.csv').dropna()
 
+# Sample Salary_positions data
+data = {
+    'Level': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    'Salary': [45000, 50000, 60000, 80000, 110000, 150000, 200000, 300000, 500000, 1000000]
+}
+df = pd.DataFrame(data).dropna()
+
+X = df[['Level']]
+y = df['Salary']
+
+# Train-test split
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+# Predictions
+y_pred = model.predict(X_test)
+print("R2 Score:", r2_score(y_test, y_pred))
+print("Predicted Salary for Level 11:", model.predict([[11]])[0])
+print("Predicted Salary for Level 12:", model.predict([[12]])[0])
+
+# Plot
+plt.scatter(X, y, color='blue', label='Actual')
+plt.plot(X, model.predict(X), color='red', label='Regression Line')
+plt.xlabel('Level')
+plt.ylabel('Salary')
+plt.legend()
+plt.show()
+B. Multiple Linear Regression (House Price / Fuel Consumption)
+(Slips 3, 5, 15, 17, 21, 27)
+
+Python
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error, r2_score
+
+# Replace with pd.read_csv('house_price.csv') or pd.read_csv('FuelConsumption.csv')
+data = {
+    'Area': [1200, 1500, 1800, 2000, 2400, 2800, 3000, 3200],
+    'Bedrooms': [2, 3, 3, 3, 4, 4, 5, 5],
+    'Age': [10, 5, 8, 2, 4, 1, 3, 6],
+    'Price': [250000, 320000, 370000, 420000, 490000, 580000, 620000, 640000]
+}
+df = pd.DataFrame(data).dropna()
+
+X = df[['Area', 'Bedrooms', 'Age']]
+y = df['Price']
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=42)
+
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+y_pred = model.predict(X_test)
+print("Coefficients:", model.coef_)
+print("Intercept:", model.intercept_)
+print("MSE:", mean_squared_error(y_test, y_pred))
+print("R2 Score:", r2_score(y_test, y_pred))
+
+# Predict for a new house
+new_house = [[2200, 3, 5]]
+print("Predicted Price:", model.predict(new_house)[0])
+C. Polynomial Linear Regression vs. Simple Linear Regression
+(Slips 6, 11, 12, 18, 19, 25, 27)
+
+Python
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.metrics import r2_score
+
+# Replace with pd.read_csv('Salary_positions.csv') or Boston Housing CSV
+data = {
+    'Level': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    'Salary': [45000, 50000, 60000, 80000, 110000, 150000, 200000, 300000, 500000, 1000000]
+}
+df = pd.DataFrame(data)
+X = df[['Level']]
+y = df['Salary']
+
+# 1. Simple Linear Regression
+lin_reg = LinearRegression()
+lin_reg.fit(X, y)
+r2_lin = r2_score(y, lin_reg.predict(X))
+
+# 2. Polynomial Linear Regression (degree=4)
+poly = PolynomialFeatures(degree=4)
+X_poly = poly.fit_transform(X)
+poly_reg = LinearRegression()
+poly_reg.fit(X_poly, y)
+r2_poly = r2_score(y, poly_reg.predict(X_poly))
+
+print(f"Simple Linear R2: {r2_lin:.4f}")
+print(f"Polynomial R2:    {r2_poly:.4f}")
+print("\nLevel 11 Prediction (Linear):", lin_reg.predict([[11]])[0])
+print("Level 11 Prediction (Poly):  ", poly_reg.predict(poly.transform([[11]]))[0])
+print("Level 12 Prediction (Linear):", lin_reg.predict([[12]])[0])
+print("Level 12 Prediction (Poly):  ", poly_reg.predict(poly.transform([[12]]))[0])
+
+# Visualization
+plt.scatter(X, y, color='red', label='Actual')
+plt.plot(X, lin_reg.predict(X), color='blue', label='Simple Linear')
+plt.plot(X, poly_reg.predict(X_poly), color='green', label='Polynomial (deg=4)')
+plt.xlabel('Level')
+plt.ylabel('Salary')
+plt.legend()
+plt.show()
+D. Ridge and Lasso Regression (boston_houses.csv: RM vs Price, predict for 5 rooms)
+(Slips 9, 20)
+
+Python
+import pandas as pd
+import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import Ridge, Lasso
+from sklearn.metrics import mean_squared_error, r2_score
+
+# Load dataset
+# df = pd.read_csv('boston_houses.csv')
+# For demonstration using sample RM and Price data:
+data = {
+    'RM': [6.575, 6.421, 7.185, 6.998, 7.147, 6.430, 6.012, 6.172, 5.631, 6.004, 4.970, 5.400],
+    'Price': [24.0, 21.6, 34.7, 33.4, 36.2, 28.7, 22.9, 27.1, 16.5, 18.9, 12.0, 15.0]
+}
+df = pd.DataFrame(data).dropna()
+
+X = df[['RM']]
+y = df['Price']
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Ridge Regression
+ridge = Ridge(alpha=1.0)
+ridge.fit(X_train, y_train)
+y_pred_ridge = ridge.predict(X_test)
+
+# Lasso Regression
+lasso = Lasso(alpha=0.1)
+lasso.fit(X_train, y_train)
+y_pred_lasso = lasso.predict(X_test)
+
+print(f"Ridge -> R2: {r2_score(y_test, y_pred_ridge):.4f}, MSE: {mean_squared_error(y_test, y_pred_ridge):.4f}")
+print(f"Lasso -> R2: {r2_score(y_test, y_pred_lasso):.4f}, MSE: {mean_squared_error(y_test, y_pred_lasso):.4f}")
+
+print("Predicted Price for 5 rooms (Ridge):", ridge.predict([[5]])[0])
+print("Predicted Price for 5 rooms (Lasso):", lasso.predict([[5]])[0])
+4. Classification Models
+A. Logistic Regression (crash.csv)
+(Slip 3)
+
+Python
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, classification_report
+
+# Replace with: df = pd.read_csv('crash.csv')
+data = {
+    'Age': [22, 45, 19, 60, 34, 52, 27, 41, 68, 25],
+    'Speed': [40, 70, 85, 65, 35, 90, 45, 55, 80, 30],
+    'Survived': [1, 0, 0, 0, 1, 0, 1, 1, 0, 1]
+}
+df = pd.DataFrame(data).dropna()
+
+X = df[['Age', 'Speed']]
+y = df['Survived']
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
+
+model = LogisticRegression()
+model.fit(X_train, y_train)
+y_pred = model.predict(X_test)
+
+print("Accuracy:", accuracy_score(y_test, y_pred))
+print(classification_report(y_test, y_pred))
+print("Prediction for Age=30, Speed=50mph:", model.predict([[30, 50]])[0])
+B. K-Nearest Neighbors (Iris & Diabetes with Optimal K)
+(Slips 5, 12, 26)
+
+Python
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import accuracy_score
+
+# For Iris: load_iris(). For Diabetes: pd.read_csv('diabetes.csv')
+iris = load_iris()
+X, y = iris.data, iris.target
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
+
+# Find optimal K
+accuracies = []
+k_range = range(1, 21)
+for k in k_range:
+    knn = KNeighborsClassifier(n_neighbors=k)
+    knn.fit(X_train, y_train)
+    accuracies.append(accuracy_score(y_test, knn.predict(X_test)))
+
+optimal_k = k_range[np.argmax(accuracies)]
+print(f"Optimal K: {optimal_k}, Accuracy: {max(accuracies):.4f}")
+
+# Final model
+knn_best = KNeighborsClassifier(n_neighbors=optimal_k)
+knn_best.fit(X_train, y_train)
+
+# Predict new sample
+sample = scaler.transform([[5.1, 3.5, 1.4, 0.2]])
+print("Predicted Class:", iris.target_names[knn_best.predict(sample)[0]])
+C. Naive Bayes (Weather Forecast Dataset)
+(Slips 7, 19)
+
+Python
+import pandas as pd
+from sklearn.preprocessing import LabelEncoder
+from sklearn.naive_bayes import CategoricalNB
+from sklearn.metrics import accuracy_score
+
+data = {
+    'Outlook': ['Sunny', 'Sunny', 'Overcast', 'Rainy', 'Rainy', 'Rainy', 'Overcast', 'Sunny', 'Sunny', 'Rainy'],
+    'Temperature': ['Hot', 'Hot', 'Hot', 'Mild', 'Cool', 'Cool', 'Cool', 'Mild', 'Cool', 'Mild'],
+    'Humidity': ['High', 'High', 'High', 'High', 'Normal', 'Normal', 'Normal', 'High', 'Normal', 'Normal'],
+    'Windy': ['False', 'True', 'False', 'False', 'False', 'True', 'True', 'False', 'False', 'False'],
+    'Play': ['No', 'No', 'Yes', 'Yes', 'Yes', 'No', 'Yes', 'No', 'Yes', 'Yes']
+}
+df = pd.DataFrame(data)
+
+# Encode all columns
+encoders = {}
+for col in df.columns:
+    le = LabelEncoder()
+    df[col] = le.fit_transform(df[col])
+    encoders[col] = le
+
+X = df.drop('Play', axis=1)
+y = df['Play']
+
+model = CategoricalNB()
+model.fit(X, y)
+
+y_pred = model.predict(X)
+print("Accuracy:", accuracy_score(y, y_pred))
+
+# Predict for Sunny, Cool, High, True
+sample = [[
+    encoders['Outlook'].transform(['Sunny'])[0],
+    encoders['Temperature'].transform(['Cool'])[0],
+    encoders['Humidity'].transform(['High'])[0],
+    encoders['Windy'].transform(['True'])[0]
+]]
+pred = encoders['Play'].inverse_transform(model.predict(sample))
+print("Play Tennis Prediction:", pred[0])
+D. Multinomial Naive Bayes (20 Newsgroups Text Classification)
+(Slips 8, 28)
+
+Python
+from sklearn.datasets import fetch_20newsgroups
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.naive_bayes import MultinomialNB
+from sklearn.metrics import accuracy_score
+
+# Load subset/all 20 categories
+newsgroups_train = fetch_20newsgroups(subset='train')
+newsgroups_test = fetch_20newsgroups(subset='test')
+
+vectorizer = TfidfVectorizer()
+X_train = vectorizer.fit_transform(newsgroups_train.data)
+X_test = vectorizer.transform(newsgroups_test.data)
+
+model = MultinomialNB()
+model.fit(X_train, newsgroups_train.target)
+
+y_pred = model.predict(X_test)
+print("Accuracy:", accuracy_score(newsgroups_test.target, y_pred))
+
+# Test custom text
+sample_text = ["NASA launched a new telescope into orbit to study distant galaxies."]
+sample_vec = vectorizer.transform(sample_text)
+pred_category = newsgroups_train.target_names[model.predict(sample_vec)[0]]
+print("Predicted Category:", pred_category)
+E. Decision Tree (Play Tennis / Banknote Authentication)
+(Slips 8, 11, 20, 24)
+
+Python
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier, plot_tree
+from sklearn.metrics import accuracy_score
+import matplotlib.pyplot as plt
+
+# For Banknote Authentication (UCI):
+url = "https://archive.ics.uci.edu/ml/machine-learning-databases/00267/data_banknote_authentication.txt"
+cols = ['variance', 'skewness', 'curtosis', 'entropy', 'class']
+df = pd.read_csv(url, names=cols)
+
+X = df.drop('class', axis=1)
+y = df['class']
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=42)
+
+clf = DecisionTreeClassifier(criterion='entropy', max_depth=4, random_state=42)
+clf.fit(X_train, y_train)
+
+y_pred = clf.predict(X_test)
+print("Decision Tree Accuracy:", accuracy_score(y_test, y_pred))
+
+# Visualize Tree
+plt.figure(figsize=(14, 8))
+plot_tree(clf, feature_names=cols[:-1], class_names=['Genuine', 'Forged'], filled=True)
+plt.show()
+F. Support Vector Machine (UniversalBank Linear SVM / Iris All Kernels)
+(Slips 9, 21, 24, 28)
+
+Python
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.svm import SVC
+from sklearn.metrics import accuracy_score
+
+# For UniversalBank.csv: df = pd.read_csv('UniversalBank.csv'); drop ID/ZIP Code; target='Personal Loan'
+iris = load_iris()
+X, y = iris.data, iris.target
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
+
+# Compare all SVM kernels
+for kernel in ['linear', 'poly', 'rbf', 'sigmoid']:
+    svm = SVC(kernel=kernel, random_state=42)
+    svm.fit(X_train, y_train)
+    acc = accuracy_score(y_test, svm.predict(X_test))
+    print(f"Kernel: {kernel:8s} | Accuracy: {acc:.4f}")
+
+# Predict new flower using Linear SVM
+best_svm = SVC(kernel='linear').fit(X_train, y_train)
+new_flower = scaler.transform([[5.9, 3.0, 5.1, 1.8]])
+print("Predicted Flower:", iris.target_names[best_svm.predict(new_flower)[0]])
+5. Clustering & Dimensionality Reduction
+A. K-Means Clustering (Elbow Method & Silhouette Score)
+(Slips 4, 6, 18, 29)
+
+Python
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.cluster import KMeans
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import silhouette_score
+
+# Replace with 'Mall_Customers.csv', 'diabetes.csv', or employee dataset
+data = {
+    'Annual_Income': [15, 16, 17, 18, 39, 40, 42, 43, 70, 72, 75, 78, 100, 105],
+    'Spending_Score': [39, 81, 6, 77, 40, 76, 6, 94, 3, 72, 14, 99, 10, 88]
+}
+df = pd.DataFrame(data).dropna()
+
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(df)
+
+wcss = []
+sil_scores = []
+k_range = range(2, 8)
+
+for k in k_range:
+    km = KMeans(n_clusters=k, random_state=42, n_init=10)
+    labels = km.fit_predict(X_scaled)
+    wcss.append(km.inertia_)
+    sil_scores.append(silhouette_score(X_scaled, labels))
+
+# Print Silhouette Scores
+for k, score in zip(k_range, sil_scores):
+    print(f"k={k} -> Silhouette Score: {score:.4f}")
+
+# Fit final model with k=3
+kmeans = KMeans(n_clusters=3, random_state=42, n_init=10)
+df['Cluster'] = kmeans.fit_predict(X_scaled)
+print("\nClustered Data:\n", df.head())
+
+# Elbow Plot
+plt.plot(k_range, wcss, marker='o')
+plt.title('Elbow Method')
+plt.xlabel('Number of Clusters (k)')
+plt.ylabel('WCSS')
+plt.show()
+B. Agglomerative Clustering (Wholesale Customers Dataset)
+(Slip 2)
+
+Python
+import pandas as pd
+import matplotlib.pyplot as plt
+import scipy.cluster.hierarchy as sch
+from sklearn.cluster import AgglomerativeClustering
+from sklearn.preprocessing import StandardScaler
+
+# Replace with: df = pd.read_csv('Wholesale customers data.csv')
+data = {
+    'Region': [3, 3, 3, 1, 2, 1, 2, 3],
+    'Fresh': [12669, 7057, 6353, 13265, 22615, 9413, 12126, 7579],
+    'Milk': [9656, 9810, 8808, 1196, 5410, 8259, 3199, 4956],
+    'Grocery': [7561, 9568, 7684, 4221, 7198, 5126, 6975, 9426]
+}
+df = pd.DataFrame(data).dropna()
+
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(df.drop('Region', axis=1))
+
+# Dendrogram
+plt.figure(figsize=(8, 5))
+sch.dendrogram(sch.linkage(X_scaled, method='ward'))
+plt.title('Dendrogram - Wholesale Customers')
+plt.xlabel('Customers')
+plt.ylabel('Euclidean Distance')
+plt.show()
+
+# Agglomerative Clustering
+agg = AgglomerativeClustering(n_clusters=3, linkage='ward')
+df['Cluster'] = agg.fit_predict(X_scaled)
+print(df)
+C. Principal Component Analysis (PCA) on Iris Dataset (4D to 2D)
+(Slips 10, 29)
+
+Python
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_iris
+from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
+from sklearn.linear_model import LogisticRegression
+
+iris = load_iris()
+X, y = iris.data, iris.target
+
+# Standardize and reduce 4D -> 2D
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+pca = PCA(n_components=2)
+X_pca = pca.fit_transform(X_scaled)
+print("Explained Variance Ratio:", pca.explained_variance_ratio_)
+
+# Train classifier on 2D PCA features
+clf = LogisticRegression()
+clf.fit(X_pca, y)
+
+# Predict a new flower
+new_flower = [[5.1, 3.5, 1.4, 0.2]]
+new_flower_pca = pca.transform(scaler.transform(new_flower))
+pred = iris.target_names[clf.predict(new_flower_pca)[0]]
+print("Predicted Species for new flower:", pred)
+
+# Plot 2D PCA
+plt.scatter(X_pca[:, 0], X_pca[:, 1], c=y, cmap='viridis', edgecolor='k')
+plt.xlabel('Principal Component 1')
+plt.ylabel('Principal Component 2')
+plt.title('Iris Dataset reduced to 2D using PCA')
+plt.show()
+6. Deep Learning & Ensemble Methods
+A. Two-Layered Neural Network (ReLU & Sigmoid)
+(Slips 16, 25)
+
+Python
+import numpy as np
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Dense
+from sklearn.datasets import make_classification
+from sklearn.model_selection import train_test_split
+
+# Sample binary classification dataset
+X, y = make_classification(n_samples=500, n_features=10, random_state=42)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Build 2-layer NN: Layer 1 (ReLU), Layer 2 (Sigmoid)
+model = Sequential([
+    Dense(16, activation='relu', input_shape=(X.shape[1],)),
+    Dense(1, activation='sigmoid')
+])
+
+model.compile(optimizer='adam', loss='binary_crossentropy', metrics=['accuracy'])
+model.fit(X_train, y_train, epochs=20, batch_size=16, verbose=0)
+
+loss, acc = model.evaluate(X_test, y_test, verbose=0)
+print(f"Test Accuracy: {acc:.4f}")
+B. ANN for House Price Classification (Above vs. Below Average)
+(Slip 15)
+
+Python
+import numpy as np
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Dense
+
+# Replace with house price dataset CSV
+data = {
+    'Area': [1200, 1500, 1800, 2100, 2400, 2700, 3000, 3300],
+    'Bedrooms': [2, 3, 3, 3, 4, 4, 5, 5],
+    'Price': [250000, 300000, 360000, 410000, 480000, 520000, 600000, 650000]
+}
+df = pd.DataFrame(data)
+avg_price = df['Price'].mean()
+df['Above_Avg'] = (df['Price'] > avg_price).astype(int)
+
+X = df[['Area', 'Bedrooms']].values
+y = df['Above_Avg'].values
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=42)
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
+
+model = Sequential([
+    Dense(16, activation='relu', input_shape=(X.shape[1],)),
+    Dense(8, activation='relu'),
+    Dense(1, activation='sigmoid')
+])
+model.compile(optimizer='adam', loss='binary_crossentropy', metrics=['accuracy'])
+model.fit(X_train, y_train, epochs=30, verbose=0)
+
+loss, acc = model.evaluate(X_test, y_test, verbose=0)
+print(f"ANN Accuracy: {acc:.4f}")
+C. CNN on MNIST Handwritten Digits
+(Slip 14)
+
+Python
+import numpy as np
+from tensorflow.keras.datasets import mnist
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Conv2D, MaxPooling2D, Flatten, Dense
+
+(X_train, y_train), (X_test, y_test) = mnist.load_data()
+
+# Reshape & normalize
+X_train = X_train.reshape(-1, 28, 28, 1).astype('float32') / 255.0
+X_test = X_test.reshape(-1, 28, 28, 1).astype('float32') / 255.0
+
+model = Sequential([
+    Conv2D(32, (3, 3), activation='relu', input_shape=(28, 28, 1)),
+    MaxPooling2D((2, 2)),
+    Flatten(),
+    Dense(64, activation='relu'),
+    Dense(10, activation='softmax')
+])
+
+model.compile(optimizer='adam', loss='sparse_categorical_crossentropy', metrics=['accuracy'])
+model.fit(X_train, y_train, epochs=3, batch_size=64, validation_split=0.1)
+
+# Predict first test image
+pred = np.argmax(model.predict(X_test[:1]))
+print(f"Predicted Digit: {pred} | Actual Digit: {y_test[0]}")
+D. RNN on Google Stock Price Dataset
+(Slip 13)
+
+Python
+import numpy as np
+import pandas as pd
+from sklearn.preprocessing import MinMaxScaler
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import SimpleRNN, Dense
+
+# Replace with: df = pd.read_csv('Google_Stock_Price_Train.csv')
+prices = np.linspace(100, 180, 120) + np.random.normal(0, 2, 120)
+data = prices.reshape(-1, 1)
+
+scaler = MinMaxScaler()
+scaled = scaler.fit_transform(data)
+
+# Create sequences of 10 days to predict the next day
+X, y = [], []
+seq_len = 10
+for i in range(seq_len, len(scaled)):
+    X.append(scaled[i-seq_len:i, 0])
+    y.append(scaled[i, 0])
+
+X, y = np.array(X), np.array(y)
+X = X.reshape((X.shape[0], X.shape[1], 1))
+
+model = Sequential([
+    SimpleRNN(32, activation='tanh', input_shape=(seq_len, 1)),
+    Dense(1)
+])
+model.compile(optimizer='adam', loss='mse')
+model.fit(X, y, epochs=15, batch_size=8, verbose=0)
+
+# Predict next day's trend
+last_seq = scaled[-seq_len:].reshape(1, seq_len, 1)
+next_price = scaler.inverse_transform(model.predict(last_seq))[0][0]
+current_price = data[-1][0]
+
+trend = "Increasing" if next_price > current_price else "Decreasing"
+print(f"Current: {current_price:.2f} | Predicted Next Day: {next_price:.2f} | Trend: {trend}")
+E. Ensemble Learning (Bagging, Boosting, Voting, Stacking on Pima Diabetes)
+(Slip 17)
+
+Python
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.ensemble import RandomForestClassifier, AdaBoostClassifier, VotingClassifier, StackingClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.svm import SVC
+from sklearn.metrics import accuracy_score
+
+# Load Pima Indians Diabetes CSV (or online URL)
+url = "https://raw.githubusercontent.com/jbrownlee/Datasets/master/pima-indians-diabetes.data.csv"
+cols = ['Pregnancies', 'Glucose', 'BloodPressure', 'SkinThickness', 'Insulin', 'BMI', 'DPF', 'Age', 'Outcome']
+df = pd.read_csv(url, names=cols)
+
+X = df.drop('Outcome', axis=1)
+y = df['Outcome']
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
+
+# 1. Bagging (Random Forest)
+rf = RandomForestClassifier(n_estimators=100, random_state=42).fit(X_train, y_train)
+
+# 2. Boosting (AdaBoost)
+ada = AdaBoostClassifier(n_estimators=50, random_state=42).fit(X_train, y_train)
+
+# 3. Voting Classifier
+voting = VotingClassifier(estimators=[
+    ('lr', LogisticRegression()),
+    ('dt', DecisionTreeClassifier()),
+    ('svc', SVC(probability=True))
+], voting='soft').fit(X_train, y_train)
+
+# 4. Stacking Classifier
+stacking = StackingClassifier(estimators=[
+    ('dt', DecisionTreeClassifier()),
+    ('svc', SVC(probability=True))
+], final_estimator=LogisticRegression()).fit(X_train, y_train)
+
+for name, model in [('Bagging (RF)', rf), ('Boosting (AdaBoost)', ada), ('Voting', voting), ('Stacking', stacking)]:
+    print(f"{name:22s} Accuracy: {accuracy_score(y_test, model.predict(X_test)):.4f}")
     </xmp>
-        </body>
-        </html>
-
-    </div> -->
 
     <script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
     <script src="script.js"></script>
-    </div>
-</body>
 
+</body>
 </html>
