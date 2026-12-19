@@ -15,760 +15,1105 @@
     <body>
 
     <xmp>
-        A. Find and Remove Null Values
-(Slips 2, 14, 23)
+      CS-611-MJP Practical Examination
+Full Stack Development-II
 
-Python
-import pandas as pd
-import numpy as np
+Question-wise answers | M.Sc. Computer Science Sem-III | 2025 Pattern
 
-# Creating a sample dataset with null values (replace with pd.read_csv('your_file.csv') if needed)
-data = {
-    'Name': ['Amit', 'Riya', 'Sohan', 'Priya', 'Karan'],
-    'Age': [24, np.nan, 22, 26, np.nan],
-    'Salary': [50000, 60000, np.nan, 75000, 55000],
-    'City': ['Pune', 'Mumbai', 'Delhi', np.nan, 'Pune']
+How to use this answer book
+
+The PDF contains 15 practical slips. Repeated questions are answered once and mapped in the slip-wise index. Use the matching solution number for each question. Code examples are minimal, runnable teaching examples; change sample names/data if your examiner specifies different values.
+
+Setup: Node.js practicals require Node.js installed. For Express examples run: npm init -y, then npm install express. AngularJS examples use AngularJS 1.x in a browser. Modern Angular HttpClient/component examples use Angular CLI.
+
+1. AngularJS addition using ng-init, ng-model, ng-bind; demonstrate ng-show, ng-disabled and ng-click
+
+Question / Task:
+
+AngularJS addition using ng-init, ng-model, ng-bind; demonstrate ng-show, ng-disabled and ng-click
+
+Solution:
+
+<!DOCTYPE html>
+
+<html ng-app="myApp">
+
+<head>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+</head>
+
+<body ng-controller="CalcController" ng-init="a=10; b=20">
+
+  <h2>Addition of Two Numbers</h2>
+
+  Number 1: <input type="number" ng-model="a">
+
+  Number 2: <input type="number" ng-model="b">
+
+  <p>First number: <span ng-bind="a"></span></p>
+
+  <p>Second number: <span ng-bind="b"></span></p>
+
+  <button ng-click="add()" ng-disabled="a==null || b==null">Add</button>
+
+  <p ng-show="showResult">Sum = <strong ng-bind="sum"></strong></p>
+
+  <script>
+
+    angular.module('myApp', [])
+
+      .controller('CalcController', function($scope) {
+
+        $scope.showResult = false;
+
+        $scope.add = function() {
+
+          $scope.sum = Number($scope.a) + Number($scope.b);
+
+          $scope.showResult = true;
+
+        };
+
+      });
+
+  </script>
+
+</body>
+
+</html>
+
+Explanation / Run:
+
+Save as index.html and open in a browser. ng-init initializes values, ng-model binds inputs, ng-bind displays values, ng-click calls add(), ng-disabled disables the button, and ng-show conditionally displays the result.
+
+2. Node.js: read multiple files asynchronously using Promises and async/await
+
+Question / Task:
+
+Node.js: read multiple files asynchronously using Promises and async/await
+
+Solution:
+
+// Create a.txt and b.txt in the same folder, then save as app.js
+
+const fs = require('fs').promises;
+
+ 
+
+async function readFiles() {
+
+  try {
+
+    const files = ['a.txt', 'b.txt'];
+
+    const contents = await Promise.all(
+
+      files.map(file => fs.readFile(file, 'utf8'))
+
+    );
+
+ 
+
+    contents.forEach((data, index) => {
+
+      console.log(`File ${files[index]}:`);
+
+      console.log(data);
+
+    });
+
+  } catch (error) {
+
+    console.error('Error reading files:', error.message);
+
+  }
+
 }
-df = pd.DataFrame(data)
-print("Original Dataset:\n", df)
 
-# Find null values
-print("\nNull values per column:\n", df.isnull().sum())
-print("\nTotal null values:", df.isnull().sum().sum())
+ 
 
-# Remove rows containing any null values
-df_cleaned = df.dropna()
-print("\nCleaned Dataset (Nulls Removed):\n", df_cleaned)
-B. Scatter Plot & Categorical-to-Numeric Conversion (Iris Dataset)
-(Slips 1, 10)
+readFiles();
 
-Python
-import pandas as pd
-import matplotlib.pyplot as plt
-import seaborn as sns
-from sklearn.datasets import load_iris
-from sklearn.preprocessing import LabelEncoder
+Explanation / Run:
 
-# Load Iris dataset
-iris = load_iris()
-df = pd.DataFrame(iris.data, columns=iris.feature_names)
-df['species'] = [iris.target_names[i] for i in iris.target]
+Run with node app.js. Promise.all reads both files asynchronously; async/await makes the Promise-based code easier to read. Create a.txt and b.txt before running.
 
-# Scatter Plot
-plt.figure(figsize=(8, 6))
-sns.scatterplot(data=df, x='sepal length (cm)', y='petal length (cm)', hue='species', s=80)
-plt.title('Iris Dataset: Sepal Length vs Petal Length')
-plt.xlabel('Sepal Length (cm)')
-plt.ylabel('Petal Length (cm)')
-plt.show()
+3. AngularJS: display bank details in a table using ng-repeat
 
-# Convert categorical 'species' column to numeric
-le = LabelEncoder()
-df['species_numeric'] = le.fit_transform(df['species'])
+Question / Task:
 
-print("Dataset after converting categorical values to numeric:")
-print(df[['species', 'species_numeric']].drop_duplicates())
-print("\nSample rows:\n", df.head())
-2. Association Rules
-Apriori Algorithm on Groceries Dataset (min_support = 0.25)
-(Slips 1, 22, 26)
+AngularJS: display bank details in a table using ng-repeat
 
-Python
-import pandas as pd
-from mlxtend.preprocessing import TransactionEncoder
-from mlxtend.frequent_patterns import apriori, association_rules
+Solution:
 
-# Sample groceries dataset (or load CSV and split rows into lists)
-transactions = [
-    ['milk', 'bread', 'butter'],
-    ['milk', 'bread', 'eggs'],
-    ['milk', 'butter'],
-    ['bread', 'butter', 'jam'],
-    ['milk', 'bread', 'butter', 'eggs'],
-    ['milk', 'bread'],
-    ['bread', 'eggs'],
-    ['milk', 'butter', 'eggs']
-]
+<!DOCTYPE html>
 
-# One-hot encode the transactions
-te = TransactionEncoder()
-te_ary = te.fit(transactions).transform(transactions)
-df = pd.DataFrame(te_ary, columns=te.columns_)
+<html ng-app="bankApp">
 
-# Apply Apriori with min_support = 0.25
-frequent_itemsets = apriori(df, min_support=0.25, use_colnames=True)
-print("Frequent Itemsets (min_support=0.25):\n", frequent_itemsets)
+<head>
 
-# Generate Association Rules
-rules = association_rules(frequent_itemsets, metric="confidence", min_threshold=0.5)
-print("\nAssociation Rules:\n", rules[['antecedents', 'consequents', 'support', 'confidence', 'lift']])
-3. Regression Models
-A. Simple Linear Regression (House Price / Salary Positions)
-(Slips 2, 4, 7, 13, 16, 22)
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
 
-Python
-import pandas as pd
-import numpy as np
-import matplotlib.pyplot as plt
-from sklearn.model_selection import train_test_split
-from sklearn.linear_model import LinearRegression
-from sklearn.metrics import mean_squared_error, r2_score
+</head>
 
-# Load dataset (e.g., 'house_price.csv' or 'Salary_positions.csv')
-# df = pd.read_csv('Salary_positions.csv').dropna()
+<body ng-controller="BankController">
 
-# Sample Salary_positions data
-data = {
-    'Level': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
-    'Salary': [45000, 50000, 60000, 80000, 110000, 150000, 200000, 300000, 500000, 1000000]
+  <h2>Bank Details</h2>
+
+  <table border="1" cellpadding="8">
+
+    <tr><th>Bank Name</th><th>MICR Code</th><th>IFSC Code</th><th>Address</th></tr>
+
+    <tr ng-repeat="bank in banks">
+
+      <td>{{bank.name}}</td><td>{{bank.micr}}</td>
+
+      <td>{{bank.ifsc}}</td><td>{{bank.address}}</td>
+
+    </tr>
+
+  </table>
+
+  <script>
+
+    angular.module('bankApp', [])
+
+      .controller('BankController', function($scope) {
+
+        $scope.banks = [
+
+          {name:'State Bank of India', micr:'411002001', ifsc:'SBIN0001234', address:'Pune, Maharashtra'},
+
+          {name:'Bank of Maharashtra', micr:'411014002', ifsc:'MAHB0000456', address:'Shivajinagar, Pune'},
+
+          {name:'HDFC Bank', micr:'411240003', ifsc:'HDFC0000789', address:'Kothrud, Pune'}
+
+        ];
+
+      });
+
+  </script>
+
+</body>
+
+</html>
+
+Explanation / Run:
+
+ng-repeat repeats one table row for every object in the banks array. The codes and addresses are sample data for demonstration.
+
+4. Angular: fetch API data using HttpClient and Observable
+
+Question / Task:
+
+Angular: fetch API data using HttpClient and Observable
+
+Solution:
+
+// 1) In app.module.ts (module-based Angular project)
+
+import { HttpClientModule } from '@angular/common/http';
+
+@NgModule({
+
+  imports: [BrowserModule, HttpClientModule],
+
+  bootstrap: [AppComponent]
+
+})
+
+export class AppModule {}
+
+ 
+
+// 2) In app.component.ts
+
+import { Component, OnInit } from '@angular/core';
+
+import { HttpClient } from '@angular/common/http';
+
+import { Observable } from 'rxjs';
+
+ 
+
+@Component({
+
+  selector: 'app-root',
+
+  template: `
+
+    <h2>Users from API</h2>
+
+    <p *ngFor="let user of users">{{ user.name }} - {{ user.email }}</p>
+
+    <p *ngIf="error">{{ error }}</p>
+
+  `
+
+})
+
+export class AppComponent implements OnInit {
+
+  users: any[] = [];
+
+  error = '';
+
+ 
+
+  constructor(private http: HttpClient) {}
+
+ 
+
+  ngOnInit(): void {
+
+    const data$: Observable<any[]> =
+
+      this.http.get<any[]>('https://jsonplaceholder.typicode.com/users');
+
+ 
+
+    data$.subscribe({
+
+      next: data => this.users = data,
+
+      error: err => this.error = 'Unable to load users'
+
+    });
+
+  }
+
 }
-df = pd.DataFrame(data).dropna()
 
-X = df[['Level']]
-y = df['Salary']
+Explanation / Run:
 
-# Train-test split
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+HttpClient.get() returns an Observable. subscribe() receives the API response. For standalone Angular projects, provide HttpClient with provideHttpClient() in app.config.ts instead of importing HttpClientModule.
 
-model = LinearRegression()
-model.fit(X_train, y_train)
+5. AngularJS: display games on button click using ng-click, ng-init and ng-bind
 
-# Predictions
-y_pred = model.predict(X_test)
-print("R2 Score:", r2_score(y_test, y_pred))
-print("Predicted Salary for Level 11:", model.predict([[11]])[0])
-print("Predicted Salary for Level 12:", model.predict([[12]])[0])
+Question / Task:
 
-# Plot
-plt.scatter(X, y, color='blue', label='Actual')
-plt.plot(X, model.predict(X), color='red', label='Regression Line')
-plt.xlabel('Level')
-plt.ylabel('Salary')
-plt.legend()
-plt.show()
-B. Multiple Linear Regression (House Price / Fuel Consumption)
-(Slips 3, 5, 15, 17, 21, 27)
+AngularJS: display games on button click using ng-click, ng-init and ng-bind
 
-Python
-import pandas as pd
-from sklearn.model_selection import train_test_split
-from sklearn.linear_model import LinearRegression
-from sklearn.metrics import mean_squared_error, r2_score
+Solution:
 
-# Replace with pd.read_csv('house_price.csv') or pd.read_csv('FuelConsumption.csv')
-data = {
-    'Area': [1200, 1500, 1800, 2000, 2400, 2800, 3000, 3200],
-    'Bedrooms': [2, 3, 3, 3, 4, 4, 5, 5],
-    'Age': [10, 5, 8, 2, 4, 1, 3, 6],
-    'Price': [250000, 320000, 370000, 420000, 490000, 580000, 620000, 640000]
+<!DOCTYPE html>
+
+<html ng-app="gameApp">
+
+<head>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+</head>
+
+<body ng-controller="GameController" ng-init="heading='My Favourite Games'">
+
+  <h2 ng-bind="heading"></h2>
+
+  <button ng-click="showGames()">Show Games</button>
+
+  <ul>
+
+    <li ng-repeat="game in visibleGames">{{game}}</li>
+
+  </ul>
+
+  <script>
+
+    angular.module('gameApp', [])
+
+      .controller('GameController', function($scope) {
+
+        $scope.games = ['Cricket', 'Football', 'Chess', 'Badminton'];
+
+        $scope.visibleGames = [];
+
+        $scope.showGames = function() {
+
+          $scope.visibleGames = $scope.games;
+
+        };
+
+      });
+
+  </script>
+
+</body>
+
+</html>
+
+Explanation / Run:
+
+ng-init sets the heading, ng-bind displays it, ng-click invokes showGames(), and ng-repeat prints the game list.
+
+6. JavaScript: find a company with workforce greater than 30 using find()
+
+Question / Task:
+
+JavaScript: find a company with workforce greater than 30 using find()
+
+Solution:
+
+const companies = [
+
+  { id: 1, name: 'ABC Pvt Ltd', workforce: 20 },
+
+  { id: 2, name: 'Tech Solutions', workforce: 45 },
+
+  { id: 3, name: 'Bright Systems', workforce: 32 }
+
+];
+
+ 
+
+const company = companies.find(c => c.workforce > 30);
+
+ 
+
+if (company) {
+
+  console.log('Company found:', company);
+
+} else {
+
+  console.log('No company has workforce greater than 30');
+
 }
-df = pd.DataFrame(data).dropna()
 
-X = df[['Area', 'Bedrooms', 'Age']]
-y = df['Price']
+Explanation / Run:
 
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=42)
+Array.find() returns the first matching object (or undefined). If the examiner specifically asks to search by id, use find(c => c.id === requiredId) and then check that object's workforce.
 
-model = LinearRegression()
-model.fit(X_train, y_train)
+7. AngularJS: fetch/display details using ng-repeat (generic example)
 
-y_pred = model.predict(X_test)
-print("Coefficients:", model.coef_)
-print("Intercept:", model.intercept_)
-print("MSE:", mean_squared_error(y_test, y_pred))
-print("R2 Score:", r2_score(y_test, y_pred))
+Question / Task:
 
-# Predict for a new house
-new_house = [[2200, 3, 5]]
-print("Predicted Price:", model.predict(new_house)[0])
-C. Polynomial Linear Regression vs. Simple Linear Regression
-(Slips 6, 11, 12, 18, 19, 25, 27)
+AngularJS: fetch/display details using ng-repeat (generic example)
 
-Python
-import pandas as pd
-import numpy as np
-import matplotlib.pyplot as plt
-from sklearn.linear_model import LinearRegression
-from sklearn.preprocessing import PolynomialFeatures
-from sklearn.metrics import r2_score
+Solution:
 
-# Replace with pd.read_csv('Salary_positions.csv') or Boston Housing CSV
-data = {
-    'Level': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
-    'Salary': [45000, 50000, 60000, 80000, 110000, 150000, 200000, 300000, 500000, 1000000]
+<!DOCTYPE html>
+
+<html ng-app="detailsApp">
+
+<head>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+</head>
+
+<body ng-controller="DetailsController">
+
+  <h2>Student Details</h2>
+
+  <table border="1" cellpadding="8">
+
+    <tr><th>ID</th><th>Name</th><th>Course</th></tr>
+
+    <tr ng-repeat="student in students">
+
+      <td>{{student.id}}</td><td>{{student.name}}</td><td>{{student.course}}</td>
+
+    </tr>
+
+  </table>
+
+  <script>
+
+    angular.module('detailsApp', [])
+
+      .controller('DetailsController', function($scope) {
+
+        $scope.students = [
+
+          {id: 1, name: 'Amit', course: 'M.Sc. CS'},
+
+          {id: 2, name: 'Neha', course: 'M.Sc. CS'},
+
+          {id: 3, name: 'Rahul', course: 'M.Sc. CS'}
+
+        ];
+
+      });
+
+  </script>
+
+</body>
+
+</html>
+
+Explanation / Run:
+
+The slip only says “Fetch the details using ng-repeat” and does not specify which entity or fields. This is a generic student-details example; replace the array fields if your teacher gives a specific entity.
+
+8. Express.js: middleware to parse JSON/form data and validate input
+
+Question / Task:
+
+Express.js: middleware to parse JSON/form data and validate input
+
+Solution:
+
+const express = require('express');
+
+const app = express();
+
+ 
+
+app.use(express.json());
+
+app.use(express.urlencoded({ extended: true }));
+
+ 
+
+app.post('/register', (req, res) => {
+
+  const { name, email } = req.body;
+
+ 
+
+  if (!name || !email || !email.includes('@')) {
+
+    return res.status(400).json({
+
+      success: false,
+
+      message: 'Valid name and email are required'
+
+    });
+
+  }
+
+ 
+
+  res.status(201).json({
+
+    success: true,
+
+    message: 'Data received successfully',
+
+    user: { name, email }
+
+  });
+
+});
+
+ 
+
+app.listen(3000, () => console.log('Server running on port 3000'));
+
+Explanation / Run:
+
+Run npm init -y, npm install express, then node app.js. Test POST http://localhost:3000/register with JSON {"name":"Amit","email":"amit@example.com"}. express.json() and express.urlencoded() are body-parsing middleware.
+
+9. Angular: simple component that takes input data and displays it
+
+Question / Task:
+
+Angular: simple component that takes input data and displays it
+
+Solution:
+
+// app.component.ts
+
+import { Component, Input } from '@angular/core';
+
+ 
+
+@Component({
+
+  selector: 'app-student',
+
+  standalone: true,
+
+  template: `<h3>Student: {{ name }}</h3>`
+
+})
+
+export class StudentComponent {
+
+  @Input() name = '';
+
 }
-df = pd.DataFrame(data)
-X = df[['Level']]
-y = df['Salary']
 
-# 1. Simple Linear Regression
-lin_reg = LinearRegression()
-lin_reg.fit(X, y)
-r2_lin = r2_score(y, lin_reg.predict(X))
+ 
 
-# 2. Polynomial Linear Regression (degree=4)
-poly = PolynomialFeatures(degree=4)
-X_poly = poly.fit_transform(X)
-poly_reg = LinearRegression()
-poly_reg.fit(X_poly, y)
-r2_poly = r2_score(y, poly_reg.predict(X_poly))
+// app.component.html (parent template)
 
-print(f"Simple Linear R2: {r2_lin:.4f}")
-print(f"Polynomial R2:    {r2_poly:.4f}")
-print("\nLevel 11 Prediction (Linear):", lin_reg.predict([[11]])[0])
-print("Level 11 Prediction (Poly):  ", poly_reg.predict(poly.transform([[11]]))[0])
-print("Level 12 Prediction (Linear):", lin_reg.predict([[12]])[0])
-print("Level 12 Prediction (Poly):  ", poly_reg.predict(poly.transform([[12]]))[0])
+// <app-student [name]="'Amit'"></app-student>
 
-# Visualization
-plt.scatter(X, y, color='red', label='Actual')
-plt.plot(X, lin_reg.predict(X), color='blue', label='Simple Linear')
-plt.plot(X, poly_reg.predict(X_poly), color='green', label='Polynomial (deg=4)')
-plt.xlabel('Level')
-plt.ylabel('Salary')
-plt.legend()
-plt.show()
-D. Ridge and Lasso Regression (boston_houses.csv: RM vs Price, predict for 5 rooms)
-(Slips 9, 20)
+Explanation / Run:
 
-Python
-import pandas as pd
-import numpy as np
-from sklearn.model_selection import train_test_split
-from sklearn.linear_model import Ridge, Lasso
-from sklearn.metrics import mean_squared_error, r2_score
+Input decorator passes data from a parent component to a child component. In a standalone Angular app, import StudentComponent in the parent's imports array.
 
-# Load dataset
-# df = pd.read_csv('boston_houses.csv')
-# For demonstration using sample RM and Price data:
-data = {
-    'RM': [6.575, 6.421, 7.185, 6.998, 7.147, 6.430, 6.012, 6.172, 5.631, 6.004, 4.970, 5.400],
-    'Price': [24.0, 21.6, 34.7, 33.4, 36.2, 28.7, 22.9, 27.1, 16.5, 18.9, 12.0, 15.0]
+10. Node.js: implement a simple HTTP server
+
+Question / Task:
+
+Node.js: implement a simple HTTP server
+
+Solution:
+
+const http = require('http');
+
+ 
+
+const server = http.createServer((req, res) => {
+
+  res.writeHead(200, { 'Content-Type': 'text/html' });
+
+  res.end('<h1>Hello! Node.js server is running.</h1>');
+
+});
+
+ 
+
+server.listen(3000, () => {
+
+  console.log('Server running at http://localhost:3000');
+
+});
+
+Explanation / Run:
+
+Save as server.js and run node server.js. Open http://localhost:3000 in a browser. The http module creates the server and listen() starts it.
+
+11. Express.js: Create and Read routes for Products
+
+Question / Task:
+
+Express.js: Create and Read routes for Products
+
+Solution:
+
+const express = require('express');
+
+const app = express();
+
+app.use(express.json());
+
+ 
+
+let products = [
+
+  { id: 1, name: 'Keyboard', price: 700 }
+
+];
+
+ 
+
+app.post('/products', (req, res) => {
+
+  const { name, price } = req.body;
+
+  if (!name || typeof price !== 'number' || price < 0) {
+
+    return res.status(400).json({ message: 'Valid name and price required' });
+
+  }
+
+  const product = { id: Date.now(), name, price };
+
+  products.push(product);
+
+  res.status(201).json(product);
+
+});
+
+ 
+
+app.get('/products', (req, res) => res.json(products));
+
+ 
+
+app.listen(3000, () => console.log('Server running on port 3000'));
+
+Explanation / Run:
+
+POST /products creates a product; GET /products reads all products. Run npm install express and node app.js. Send JSON such as {"name":"Mouse","price":500}.
+
+12. Express.js: Create and Read routes for Users
+
+Question / Task:
+
+Express.js: Create and Read routes for Users
+
+Solution:
+
+const express = require('express');
+
+const app = express();
+
+app.use(express.json());
+
+ 
+
+let users = [];
+
+ 
+
+app.post('/users', (req, res) => {
+
+  const { name, email } = req.body;
+
+  if (!name || !email) {
+
+    return res.status(400).json({ message: 'Name and email are required' });
+
+  }
+
+  const user = { id: Date.now(), name, email };
+
+  users.push(user);
+
+  res.status(201).json({ message: 'User created', user });
+
+});
+
+ 
+
+app.get('/users', (req, res) => {
+
+  res.json(users);
+
+});
+
+ 
+
+app.listen(3000, () => console.log('Server running on port 3000'));
+
+Explanation / Run:
+
+POST /users creates a user and GET /users returns the user list. Data is stored in memory and resets when the server restarts.
+
+13. Express.js: Create and Update routes for Employees
+
+Question / Task:
+
+Express.js: Create and Update routes for Employees
+
+Solution:
+
+const express = require('express');
+
+const app = express();
+
+app.use(express.json());
+
+ 
+
+let employees = [];
+
+ 
+
+app.post('/employees', (req, res) => {
+
+  const { name, salary } = req.body;
+
+  if (!name || typeof salary !== 'number' || salary < 0) {
+
+    return res.status(400).json({ message: 'Valid name and salary required' });
+
+  }
+
+  const employee = { id: Date.now(), name, salary };
+
+  employees.push(employee);
+
+  res.status(201).json(employee);
+
+});
+
+ 
+
+app.put('/employees/:id', (req, res) => {
+
+  const id = Number(req.params.id);
+
+  const employee = employees.find(e => e.id === id);
+
+  if (!employee) return res.status(404).json({ message: 'Employee not found' });
+
+ 
+
+  const { name, salary } = req.body;
+
+  if (name !== undefined) employee.name = name;
+
+  if (salary !== undefined) {
+
+    if (typeof salary !== 'number' || salary < 0)
+
+      return res.status(400).json({ message: 'Salary must be a non-negative number' });
+
+    employee.salary = salary;
+
+  }
+
+  res.json({ message: 'Employee updated', employee });
+
+});
+
+ 
+
+app.listen(3000, () => console.log('Server running on port 3000'));
+
+Explanation / Run:
+
+POST /employees creates an employee. PUT /employees/:id updates an existing employee. Use the id returned by POST when testing PUT.
+
+14. Express.js: Create route for Movies
+
+Question / Task:
+
+Express.js: Create route for Movies
+
+Solution:
+
+const express = require('express');
+
+const app = express();
+
+app.use(express.json());
+
+ 
+
+let movies = [];
+
+ 
+
+app.post('/movies', (req, res) => {
+
+  const { title, director, year } = req.body;
+
+  if (!title || !director || !Number.isInteger(year)) {
+
+    return res.status(400).json({
+
+      message: 'Title, director and valid year are required'
+
+    });
+
+  }
+
+  const movie = { id: Date.now(), title, director, year };
+
+  movies.push(movie);
+
+  res.status(201).json({ message: 'Movie created', movie });
+
+});
+
+ 
+
+app.listen(3000, () => console.log('Server running on port 3000'));
+
+Explanation / Run:
+
+Send POST http://localhost:3000/movies with JSON {"title":"3 Idiots","director":"Rajkumar Hirani","year":2009}. The route validates and stores the movie in an in-memory array.
+
+15. JavaScript/Angular task: print names of students who play basketball using filter() and map()
+
+Question / Task:
+
+JavaScript/Angular task: print names of students who play basketball using filter() and map()
+
+Solution:
+
+const students = [
+
+  { name: 'Amit', sport: 'Basketball' },
+
+  { name: 'Neha', sport: 'Cricket' },
+
+  { name: 'Riya', sport: 'Basketball' },
+
+  { name: 'Rahul', sport: 'Football' }
+
+];
+
+ 
+
+const basketballPlayers = students
+
+  .filter(student => student.sport === 'Basketball')
+
+  .map(student => student.name);
+
+ 
+
+console.log('Basketball players:', basketballPlayers);
+
+Explanation / Run:
+
+filter() selects students whose sport is Basketball. map() extracts only their names. Output: ['Amit', 'Riya']. This JavaScript logic can be used inside an Angular component as well.
+
+16. AngularJS: display Employee details in a table using ng-repeat
+
+Question / Task:
+
+AngularJS: display Employee details in a table using ng-repeat
+
+Solution:
+
+<!DOCTYPE html>
+
+<html ng-app="employeeApp">
+
+<head>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+</head>
+
+<body ng-controller="EmployeeController">
+
+  <h2>Employee Details</h2>
+
+  <table border="1" cellpadding="8">
+
+    <tr><th>Name</th><th>Employee ID</th><th>PIN Code</th><th>Address</th></tr>
+
+    <tr ng-repeat="emp in employees">
+
+      <td>{{emp.name}}</td><td>{{emp.id}}</td>
+
+      <td>{{emp.pin}}</td><td>{{emp.address}}</td>
+
+    </tr>
+
+  </table>
+
+  <script>
+
+    angular.module('employeeApp', [])
+
+      .controller('EmployeeController', function($scope) {
+
+        $scope.employees = [
+
+          {name:'Amit Patil', id:101, pin:'411001', address:'Pune'},
+
+          {name:'Neha Sharma', id:102, pin:'411038', address:'Kothrud, Pune'},
+
+          {name:'Rahul Joshi', id:103, pin:'411005', address:'Shivajinagar, Pune'}
+
+        ];
+
+      });
+
+  </script>
+
+</body>
+
+</html>
+
+Explanation / Run:
+
+ng-repeat creates one row per employee. Employee values shown are sample records.
+
+17. JavaScript/Angular task: print names of students who got 85% using filter() and map()
+
+Question / Task:
+
+JavaScript/Angular task: print names of students who got 85% using filter() and map()
+
+Solution:
+
+const students = [
+
+  { name: 'Amit', percentage: 85 },
+
+  { name: 'Neha', percentage: 92 },
+
+  { name: 'Riya', percentage: 85 },
+
+  { name: 'Rahul', percentage: 78 }
+
+];
+
+ 
+
+const selectedStudents = students
+
+  .filter(student => student.percentage === 85)
+
+  .map(student => student.name);
+
+ 
+
+console.log('Students with 85%:', selectedStudents);
+
+Explanation / Run:
+
+filter() keeps students with exactly 85 percent; map() returns their names. Output: ['Amit', 'Riya']. If the question means 85% or above, change === 85 to >= 85.
+
+18. JavaScript: find an employee with salary greater than 25000
+
+Question / Task:
+
+JavaScript: find an employee with salary greater than 25000
+
+Solution:
+
+const employees = [
+
+  { id: 1, name: 'Amit', salary: 22000 },
+
+  { id: 2, name: 'Neha', salary: 30000 },
+
+  { id: 3, name: 'Rahul', salary: 28000 }
+
+];
+
+ 
+
+const employee = employees.find(emp => emp.salary > 25000);
+
+ 
+
+if (employee) {
+
+  console.log('Employee found:', employee);
+
+} else {
+
+  console.log('No employee has salary greater than 25000');
+
 }
-df = pd.DataFrame(data).dropna()
-
-X = df[['RM']]
-y = df['Price']
-
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
-
-# Ridge Regression
-ridge = Ridge(alpha=1.0)
-ridge.fit(X_train, y_train)
-y_pred_ridge = ridge.predict(X_test)
-
-# Lasso Regression
-lasso = Lasso(alpha=0.1)
-lasso.fit(X_train, y_train)
-y_pred_lasso = lasso.predict(X_test)
-
-print(f"Ridge -> R2: {r2_score(y_test, y_pred_ridge):.4f}, MSE: {mean_squared_error(y_test, y_pred_ridge):.4f}")
-print(f"Lasso -> R2: {r2_score(y_test, y_pred_lasso):.4f}, MSE: {mean_squared_error(y_test, y_pred_lasso):.4f}")
-
-print("Predicted Price for 5 rooms (Ridge):", ridge.predict([[5]])[0])
-print("Predicted Price for 5 rooms (Lasso):", lasso.predict([[5]])[0])
-4. Classification Models
-A. Logistic Regression (crash.csv)
-(Slip 3)
-
-Python
-import pandas as pd
-from sklearn.model_selection import train_test_split
-from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import accuracy_score, classification_report
-
-# Replace with: df = pd.read_csv('crash.csv')
-data = {
-    'Age': [22, 45, 19, 60, 34, 52, 27, 41, 68, 25],
-    'Speed': [40, 70, 85, 65, 35, 90, 45, 55, 80, 30],
-    'Survived': [1, 0, 0, 0, 1, 0, 1, 1, 0, 1]
-}
-df = pd.DataFrame(data).dropna()
-
-X = df[['Age', 'Speed']]
-y = df['Survived']
-
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
-
-model = LogisticRegression()
-model.fit(X_train, y_train)
-y_pred = model.predict(X_test)
-
-print("Accuracy:", accuracy_score(y_test, y_pred))
-print(classification_report(y_test, y_pred))
-print("Prediction for Age=30, Speed=50mph:", model.predict([[30, 50]])[0])
-B. K-Nearest Neighbors (Iris & Diabetes with Optimal K)
-(Slips 5, 12, 26)
-
-Python
-import numpy as np
-import pandas as pd
-import matplotlib.pyplot as plt
-from sklearn.datasets import load_iris
-from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import StandardScaler
-from sklearn.neighbors import KNeighborsClassifier
-from sklearn.metrics import accuracy_score
-
-# For Iris: load_iris(). For Diabetes: pd.read_csv('diabetes.csv')
-iris = load_iris()
-X, y = iris.data, iris.target
-
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
-
-scaler = StandardScaler()
-X_train = scaler.fit_transform(X_train)
-X_test = scaler.transform(X_test)
-
-# Find optimal K
-accuracies = []
-k_range = range(1, 21)
-for k in k_range:
-    knn = KNeighborsClassifier(n_neighbors=k)
-    knn.fit(X_train, y_train)
-    accuracies.append(accuracy_score(y_test, knn.predict(X_test)))
-
-optimal_k = k_range[np.argmax(accuracies)]
-print(f"Optimal K: {optimal_k}, Accuracy: {max(accuracies):.4f}")
-
-# Final model
-knn_best = KNeighborsClassifier(n_neighbors=optimal_k)
-knn_best.fit(X_train, y_train)
-
-# Predict new sample
-sample = scaler.transform([[5.1, 3.5, 1.4, 0.2]])
-print("Predicted Class:", iris.target_names[knn_best.predict(sample)[0]])
-C. Naive Bayes (Weather Forecast Dataset)
-(Slips 7, 19)
-
-Python
-import pandas as pd
-from sklearn.preprocessing import LabelEncoder
-from sklearn.naive_bayes import CategoricalNB
-from sklearn.metrics import accuracy_score
-
-data = {
-    'Outlook': ['Sunny', 'Sunny', 'Overcast', 'Rainy', 'Rainy', 'Rainy', 'Overcast', 'Sunny', 'Sunny', 'Rainy'],
-    'Temperature': ['Hot', 'Hot', 'Hot', 'Mild', 'Cool', 'Cool', 'Cool', 'Mild', 'Cool', 'Mild'],
-    'Humidity': ['High', 'High', 'High', 'High', 'Normal', 'Normal', 'Normal', 'High', 'Normal', 'Normal'],
-    'Windy': ['False', 'True', 'False', 'False', 'False', 'True', 'True', 'False', 'False', 'False'],
-    'Play': ['No', 'No', 'Yes', 'Yes', 'Yes', 'No', 'Yes', 'No', 'Yes', 'Yes']
-}
-df = pd.DataFrame(data)
-
-# Encode all columns
-encoders = {}
-for col in df.columns:
-    le = LabelEncoder()
-    df[col] = le.fit_transform(df[col])
-    encoders[col] = le
-
-X = df.drop('Play', axis=1)
-y = df['Play']
-
-model = CategoricalNB()
-model.fit(X, y)
-
-y_pred = model.predict(X)
-print("Accuracy:", accuracy_score(y, y_pred))
-
-# Predict for Sunny, Cool, High, True
-sample = [[
-    encoders['Outlook'].transform(['Sunny'])[0],
-    encoders['Temperature'].transform(['Cool'])[0],
-    encoders['Humidity'].transform(['High'])[0],
-    encoders['Windy'].transform(['True'])[0]
-]]
-pred = encoders['Play'].inverse_transform(model.predict(sample))
-print("Play Tennis Prediction:", pred[0])
-D. Multinomial Naive Bayes (20 Newsgroups Text Classification)
-(Slips 8, 28)
-
-Python
-from sklearn.datasets import fetch_20newsgroups
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.naive_bayes import MultinomialNB
-from sklearn.metrics import accuracy_score
-
-# Load subset/all 20 categories
-newsgroups_train = fetch_20newsgroups(subset='train')
-newsgroups_test = fetch_20newsgroups(subset='test')
-
-vectorizer = TfidfVectorizer()
-X_train = vectorizer.fit_transform(newsgroups_train.data)
-X_test = vectorizer.transform(newsgroups_test.data)
-
-model = MultinomialNB()
-model.fit(X_train, newsgroups_train.target)
-
-y_pred = model.predict(X_test)
-print("Accuracy:", accuracy_score(newsgroups_test.target, y_pred))
-
-# Test custom text
-sample_text = ["NASA launched a new telescope into orbit to study distant galaxies."]
-sample_vec = vectorizer.transform(sample_text)
-pred_category = newsgroups_train.target_names[model.predict(sample_vec)[0]]
-print("Predicted Category:", pred_category)
-E. Decision Tree (Play Tennis / Banknote Authentication)
-(Slips 8, 11, 20, 24)
-
-Python
-import pandas as pd
-from sklearn.model_selection import train_test_split
-from sklearn.tree import DecisionTreeClassifier, plot_tree
-from sklearn.metrics import accuracy_score
-import matplotlib.pyplot as plt
-
-# For Banknote Authentication (UCI):
-url = "https://archive.ics.uci.edu/ml/machine-learning-databases/00267/data_banknote_authentication.txt"
-cols = ['variance', 'skewness', 'curtosis', 'entropy', 'class']
-df = pd.read_csv(url, names=cols)
-
-X = df.drop('class', axis=1)
-y = df['class']
-
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=42)
-
-clf = DecisionTreeClassifier(criterion='entropy', max_depth=4, random_state=42)
-clf.fit(X_train, y_train)
-
-y_pred = clf.predict(X_test)
-print("Decision Tree Accuracy:", accuracy_score(y_test, y_pred))
-
-# Visualize Tree
-plt.figure(figsize=(14, 8))
-plot_tree(clf, feature_names=cols[:-1], class_names=['Genuine', 'Forged'], filled=True)
-plt.show()
-F. Support Vector Machine (UniversalBank Linear SVM / Iris All Kernels)
-(Slips 9, 21, 24, 28)
-
-Python
-from sklearn.datasets import load_iris
-from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import StandardScaler
-from sklearn.svm import SVC
-from sklearn.metrics import accuracy_score
-
-# For UniversalBank.csv: df = pd.read_csv('UniversalBank.csv'); drop ID/ZIP Code; target='Personal Loan'
-iris = load_iris()
-X, y = iris.data, iris.target
-
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
-
-scaler = StandardScaler()
-X_train = scaler.fit_transform(X_train)
-X_test = scaler.transform(X_test)
-
-# Compare all SVM kernels
-for kernel in ['linear', 'poly', 'rbf', 'sigmoid']:
-    svm = SVC(kernel=kernel, random_state=42)
-    svm.fit(X_train, y_train)
-    acc = accuracy_score(y_test, svm.predict(X_test))
-    print(f"Kernel: {kernel:8s} | Accuracy: {acc:.4f}")
-
-# Predict new flower using Linear SVM
-best_svm = SVC(kernel='linear').fit(X_train, y_train)
-new_flower = scaler.transform([[5.9, 3.0, 5.1, 1.8]])
-print("Predicted Flower:", iris.target_names[best_svm.predict(new_flower)[0]])
-5. Clustering & Dimensionality Reduction
-A. K-Means Clustering (Elbow Method & Silhouette Score)
-(Slips 4, 6, 18, 29)
-
-Python
-import pandas as pd
-import matplotlib.pyplot as plt
-from sklearn.cluster import KMeans
-from sklearn.preprocessing import StandardScaler
-from sklearn.metrics import silhouette_score
-
-# Replace with 'Mall_Customers.csv', 'diabetes.csv', or employee dataset
-data = {
-    'Annual_Income': [15, 16, 17, 18, 39, 40, 42, 43, 70, 72, 75, 78, 100, 105],
-    'Spending_Score': [39, 81, 6, 77, 40, 76, 6, 94, 3, 72, 14, 99, 10, 88]
-}
-df = pd.DataFrame(data).dropna()
-
-scaler = StandardScaler()
-X_scaled = scaler.fit_transform(df)
-
-wcss = []
-sil_scores = []
-k_range = range(2, 8)
-
-for k in k_range:
-    km = KMeans(n_clusters=k, random_state=42, n_init=10)
-    labels = km.fit_predict(X_scaled)
-    wcss.append(km.inertia_)
-    sil_scores.append(silhouette_score(X_scaled, labels))
-
-# Print Silhouette Scores
-for k, score in zip(k_range, sil_scores):
-    print(f"k={k} -> Silhouette Score: {score:.4f}")
-
-# Fit final model with k=3
-kmeans = KMeans(n_clusters=3, random_state=42, n_init=10)
-df['Cluster'] = kmeans.fit_predict(X_scaled)
-print("\nClustered Data:\n", df.head())
-
-# Elbow Plot
-plt.plot(k_range, wcss, marker='o')
-plt.title('Elbow Method')
-plt.xlabel('Number of Clusters (k)')
-plt.ylabel('WCSS')
-plt.show()
-B. Agglomerative Clustering (Wholesale Customers Dataset)
-(Slip 2)
-
-Python
-import pandas as pd
-import matplotlib.pyplot as plt
-import scipy.cluster.hierarchy as sch
-from sklearn.cluster import AgglomerativeClustering
-from sklearn.preprocessing import StandardScaler
-
-# Replace with: df = pd.read_csv('Wholesale customers data.csv')
-data = {
-    'Region': [3, 3, 3, 1, 2, 1, 2, 3],
-    'Fresh': [12669, 7057, 6353, 13265, 22615, 9413, 12126, 7579],
-    'Milk': [9656, 9810, 8808, 1196, 5410, 8259, 3199, 4956],
-    'Grocery': [7561, 9568, 7684, 4221, 7198, 5126, 6975, 9426]
-}
-df = pd.DataFrame(data).dropna()
-
-scaler = StandardScaler()
-X_scaled = scaler.fit_transform(df.drop('Region', axis=1))
-
-# Dendrogram
-plt.figure(figsize=(8, 5))
-sch.dendrogram(sch.linkage(X_scaled, method='ward'))
-plt.title('Dendrogram - Wholesale Customers')
-plt.xlabel('Customers')
-plt.ylabel('Euclidean Distance')
-plt.show()
-
-# Agglomerative Clustering
-agg = AgglomerativeClustering(n_clusters=3, linkage='ward')
-df['Cluster'] = agg.fit_predict(X_scaled)
-print(df)
-C. Principal Component Analysis (PCA) on Iris Dataset (4D to 2D)
-(Slips 10, 29)
-
-Python
-import matplotlib.pyplot as plt
-from sklearn.datasets import load_iris
-from sklearn.preprocessing import StandardScaler
-from sklearn.decomposition import PCA
-from sklearn.linear_model import LogisticRegression
-
-iris = load_iris()
-X, y = iris.data, iris.target
-
-# Standardize and reduce 4D -> 2D
-scaler = StandardScaler()
-X_scaled = scaler.fit_transform(X)
-
-pca = PCA(n_components=2)
-X_pca = pca.fit_transform(X_scaled)
-print("Explained Variance Ratio:", pca.explained_variance_ratio_)
-
-# Train classifier on 2D PCA features
-clf = LogisticRegression()
-clf.fit(X_pca, y)
-
-# Predict a new flower
-new_flower = [[5.1, 3.5, 1.4, 0.2]]
-new_flower_pca = pca.transform(scaler.transform(new_flower))
-pred = iris.target_names[clf.predict(new_flower_pca)[0]]
-print("Predicted Species for new flower:", pred)
-
-# Plot 2D PCA
-plt.scatter(X_pca[:, 0], X_pca[:, 1], c=y, cmap='viridis', edgecolor='k')
-plt.xlabel('Principal Component 1')
-plt.ylabel('Principal Component 2')
-plt.title('Iris Dataset reduced to 2D using PCA')
-plt.show()
-6. Deep Learning & Ensemble Methods
-A. Two-Layered Neural Network (ReLU & Sigmoid)
-(Slips 16, 25)
-
-Python
-import numpy as np
-from tensorflow.keras.models import Sequential
-from tensorflow.keras.layers import Dense
-from sklearn.datasets import make_classification
-from sklearn.model_selection import train_test_split
-
-# Sample binary classification dataset
-X, y = make_classification(n_samples=500, n_features=10, random_state=42)
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
-
-# Build 2-layer NN: Layer 1 (ReLU), Layer 2 (Sigmoid)
-model = Sequential([
-    Dense(16, activation='relu', input_shape=(X.shape[1],)),
-    Dense(1, activation='sigmoid')
-])
-
-model.compile(optimizer='adam', loss='binary_crossentropy', metrics=['accuracy'])
-model.fit(X_train, y_train, epochs=20, batch_size=16, verbose=0)
-
-loss, acc = model.evaluate(X_test, y_test, verbose=0)
-print(f"Test Accuracy: {acc:.4f}")
-B. ANN for House Price Classification (Above vs. Below Average)
-(Slip 15)
-
-Python
-import numpy as np
-import pandas as pd
-from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import StandardScaler
-from tensorflow.keras.models import Sequential
-from tensorflow.keras.layers import Dense
-
-# Replace with house price dataset CSV
-data = {
-    'Area': [1200, 1500, 1800, 2100, 2400, 2700, 3000, 3300],
-    'Bedrooms': [2, 3, 3, 3, 4, 4, 5, 5],
-    'Price': [250000, 300000, 360000, 410000, 480000, 520000, 600000, 650000]
-}
-df = pd.DataFrame(data)
-avg_price = df['Price'].mean()
-df['Above_Avg'] = (df['Price'] > avg_price).astype(int)
-
-X = df[['Area', 'Bedrooms']].values
-y = df['Above_Avg'].values
-
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=42)
-scaler = StandardScaler()
-X_train = scaler.fit_transform(X_train)
-X_test = scaler.transform(X_test)
-
-model = Sequential([
-    Dense(16, activation='relu', input_shape=(X.shape[1],)),
-    Dense(8, activation='relu'),
-    Dense(1, activation='sigmoid')
-])
-model.compile(optimizer='adam', loss='binary_crossentropy', metrics=['accuracy'])
-model.fit(X_train, y_train, epochs=30, verbose=0)
-
-loss, acc = model.evaluate(X_test, y_test, verbose=0)
-print(f"ANN Accuracy: {acc:.4f}")
-C. CNN on MNIST Handwritten Digits
-(Slip 14)
-
-Python
-import numpy as np
-from tensorflow.keras.datasets import mnist
-from tensorflow.keras.models import Sequential
-from tensorflow.keras.layers import Conv2D, MaxPooling2D, Flatten, Dense
-
-(X_train, y_train), (X_test, y_test) = mnist.load_data()
-
-# Reshape & normalize
-X_train = X_train.reshape(-1, 28, 28, 1).astype('float32') / 255.0
-X_test = X_test.reshape(-1, 28, 28, 1).astype('float32') / 255.0
-
-model = Sequential([
-    Conv2D(32, (3, 3), activation='relu', input_shape=(28, 28, 1)),
-    MaxPooling2D((2, 2)),
-    Flatten(),
-    Dense(64, activation='relu'),
-    Dense(10, activation='softmax')
-])
-
-model.compile(optimizer='adam', loss='sparse_categorical_crossentropy', metrics=['accuracy'])
-model.fit(X_train, y_train, epochs=3, batch_size=64, validation_split=0.1)
-
-# Predict first test image
-pred = np.argmax(model.predict(X_test[:1]))
-print(f"Predicted Digit: {pred} | Actual Digit: {y_test[0]}")
-D. RNN on Google Stock Price Dataset
-(Slip 13)
-
-Python
-import numpy as np
-import pandas as pd
-from sklearn.preprocessing import MinMaxScaler
-from tensorflow.keras.models import Sequential
-from tensorflow.keras.layers import SimpleRNN, Dense
-
-# Replace with: df = pd.read_csv('Google_Stock_Price_Train.csv')
-prices = np.linspace(100, 180, 120) + np.random.normal(0, 2, 120)
-data = prices.reshape(-1, 1)
-
-scaler = MinMaxScaler()
-scaled = scaler.fit_transform(data)
-
-# Create sequences of 10 days to predict the next day
-X, y = [], []
-seq_len = 10
-for i in range(seq_len, len(scaled)):
-    X.append(scaled[i-seq_len:i, 0])
-    y.append(scaled[i, 0])
-
-X, y = np.array(X), np.array(y)
-X = X.reshape((X.shape[0], X.shape[1], 1))
-
-model = Sequential([
-    SimpleRNN(32, activation='tanh', input_shape=(seq_len, 1)),
-    Dense(1)
-])
-model.compile(optimizer='adam', loss='mse')
-model.fit(X, y, epochs=15, batch_size=8, verbose=0)
-
-# Predict next day's trend
-last_seq = scaled[-seq_len:].reshape(1, seq_len, 1)
-next_price = scaler.inverse_transform(model.predict(last_seq))[0][0]
-current_price = data[-1][0]
-
-trend = "Increasing" if next_price > current_price else "Decreasing"
-print(f"Current: {current_price:.2f} | Predicted Next Day: {next_price:.2f} | Trend: {trend}")
-E. Ensemble Learning (Bagging, Boosting, Voting, Stacking on Pima Diabetes)
-(Slip 17)
-
-Python
-import pandas as pd
-from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import StandardScaler
-from sklearn.ensemble import RandomForestClassifier, AdaBoostClassifier, VotingClassifier, StackingClassifier
-from sklearn.linear_model import LogisticRegression
-from sklearn.tree import DecisionTreeClassifier
-from sklearn.svm import SVC
-from sklearn.metrics import accuracy_score
-
-# Load Pima Indians Diabetes CSV (or online URL)
-url = "https://raw.githubusercontent.com/jbrownlee/Datasets/master/pima-indians-diabetes.data.csv"
-cols = ['Pregnancies', 'Glucose', 'BloodPressure', 'SkinThickness', 'Insulin', 'BMI', 'DPF', 'Age', 'Outcome']
-df = pd.read_csv(url, names=cols)
-
-X = df.drop('Outcome', axis=1)
-y = df['Outcome']
-
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
-scaler = StandardScaler()
-X_train = scaler.fit_transform(X_train)
-X_test = scaler.transform(X_test)
-
-# 1. Bagging (Random Forest)
-rf = RandomForestClassifier(n_estimators=100, random_state=42).fit(X_train, y_train)
-
-# 2. Boosting (AdaBoost)
-ada = AdaBoostClassifier(n_estimators=50, random_state=42).fit(X_train, y_train)
-
-# 3. Voting Classifier
-voting = VotingClassifier(estimators=[
-    ('lr', LogisticRegression()),
-    ('dt', DecisionTreeClassifier()),
-    ('svc', SVC(probability=True))
-], voting='soft').fit(X_train, y_train)
-
-# 4. Stacking Classifier
-stacking = StackingClassifier(estimators=[
-    ('dt', DecisionTreeClassifier()),
-    ('svc', SVC(probability=True))
-], final_estimator=LogisticRegression()).fit(X_train, y_train)
-
-for name, model in [('Bagging (RF)', rf), ('Boosting (AdaBoost)', ada), ('Voting', voting), ('Stacking', stacking)]:
-    print(f"{name:22s} Accuracy: {accuracy_score(y_test, model.predict(X_test)):.4f}")
+
+Explanation / Run:
+
+find() returns the first employee whose salary is greater than 25000. If the examiner literally asks to find by id, use employees.find(emp => emp.id === 2) to locate a specific employee by id.
+
+
+Slip-wise answer index (same order as the uploaded PDF)
+
+Slip 1, page 1: Q1 → Solution 1; Q2 → Solution 2
+
+Slip 2, page 2: Q1 → Solution 3; Q2 → Solution 4
+
+Slip 3, page 3: Q1 → Solution 5; Q2 → Solution 6
+
+Slip 4, page 4: Q1 → Solution 7; Q2 → Solution 8
+
+Slip 5, page 5: Q1 → Solution 9; Q2 → Solution 10
+
+Slip 6, page 6: Q1 → Solution 11; Q2 → Solution 6
+
+Slip 7, page 7: Q1 → Solution 2; Q2 → Solution 12
+
+Slip 8, page 8: Q1 → Solution 4; Q2 → Solution 13
+
+Slip 9, page 9: Q1 → Solution 6; Q2 → Solution 8
+
+Slip 10, page 10: Q1 → Solution 10; Q2 → Solution 8
+
+Slip 11, page 11: Q1 → Solution 14; Q2 → Solution 15
+
+Slip 12, page 12: Q1 → Solution 16; Q2 → Solution 12
+
+Slip 13, page 13: Q1 → Solution 8; Q2 → Solution 9
+
+Slip 14, page 14: Q1 → Solution 17; Q2 → Solution 13
+
+Slip 15, page 15: Q1 → Solution 18; Q2 → Solution 17
+
+Viva: short questions and answers
+
+Q. What is AngularJS?
+
+Ans. AngularJS is a JavaScript framework used to build dynamic web applications. It uses directives such as ng-model and ng-repeat.
+
+Q. What is ng-model?
+
+Ans. It creates two-way data binding between a form control and the application data.
+
+Q. What is ng-repeat?
+
+Ans. It repeats an HTML element for each item in a collection.
+
+Q. What is ng-click?
+
+Ans. It runs an AngularJS expression when an element is clicked.
+
+Q. What is the difference between AngularJS and Angular?
+
+Ans. AngularJS is the older 1.x JavaScript framework; modern Angular is a TypeScript-based framework.
+
+Q. What is Node.js?
+
+Ans. Node.js is a JavaScript runtime that runs JavaScript outside the browser, commonly for server-side applications.
+
+Q. What is asynchronous programming?
+
+Ans. It allows an operation such as file reading to proceed without blocking the execution thread while waiting for completion.
+
+Q. What is a Promise?
+
+Ans. A Promise represents the eventual success or failure of an asynchronous operation.
+
+Q. What are async and await?
+
+Ans. async declares an asynchronous function; await pauses that function until a Promise settles.
+
+Q. What is Express.js?
+
+Ans. Express is a lightweight web framework for Node.js used to build servers and APIs.
+
+Q. What is middleware?
+
+Ans. Middleware is a function that can read or modify the request and response and can pass control using next().
+
+Q. What does express.json() do?
+
+Ans. It parses incoming JSON request bodies and makes the result available in req.body.
+
+Q. What are GET and POST?
+
+Ans. GET retrieves data; POST submits data, commonly to create a resource.
+
+Q. What is PUT?
+
+Ans. PUT is commonly used to replace or update a resource at a specified URL.
+
+Q. What is HttpClient in Angular?
+
+Ans. HttpClient is Angular's service for making HTTP requests to APIs.
+
+Q. What is an Observable?
+
+Ans. An Observable represents a stream of values over time; subscribe() listens for emitted values, errors, and completion.
+
+Q. What does filter() do?
+
+Ans. It returns a new array containing items that pass a condition.
+
+Q. What does map() do?
+
+Ans. It creates a new array by transforming each item.
+
+Q. What does find() do?
+
+Ans. It returns the first array element that satisfies a condition, or undefined if none matches.
+
+Q. What is an API?
+
+Ans. An API is an interface that allows software systems to communicate.
+
+Important exam notes
+
+Each slip is marked Q1 = 13, Q2 = 13 and Viva = 4 (30 marks total).
+
+Use the exact question statement from the slip. Some questions are underspecified (for example, “Fetch the details using ng-repeat”); the answer book labels its sample data as an example rather than pretending the PDF specifies fields.
+
+The company question says “using find by id method” but does not provide an id or an array. Array.find() is the JavaScript method; the supplied solution finds the first company whose workforce is greater than 30. If a specific id is supplied in the exam, include an id condition.
+
+AngularJS 1.x examples and modern Angular examples are different technologies. Do not mix AngularJS directives (ng-repeat, ng-init) into modern Angular component templates.
+
+Express examples use in-memory arrays for simplicity. Data is lost when the server restarts; a database is not required by the stated practical questions.
     </xmp>
 
     <script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js"></script>
